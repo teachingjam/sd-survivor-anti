@@ -1412,233 +1412,9 @@ body.evolving #toast,body.evolving #banner{visibility:hidden}
 @media (max-aspect-ratio:1/1){#tab-equip.on{overflow-y:auto}.eqlayout{height:auto;grid-template-columns:1fr 1fr}.eqhero.equipwrap{grid-column:1/-1}.eqdoll{min-height:380px}.baggrid{max-height:52vh}}
 @media (max-width:560px){.eqlayout{grid-template-columns:1fr}}
 </style>
-<style id="modern-3d-skin">
-/* ===== MODERN 3D MOBILE GAME UI SKIN (Three.js Title + Glassmorphic Sci-Fi Lobby) ===== */
-#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:18;display:block;pointer-events:none}
-body.has-3d #login{background:radial-gradient(circle at 28% 52%,rgba(14,28,68,.06) 0%,rgba(5,9,22,.62) 72%,rgba(4,7,18,.88) 100%)!important;image-rendering:auto}
-body.has-3d #login .title-bg,body.has-3d #login .title-heroes,body.has-3d #fx-menu{display:none!important}
-body.has-3d #menu{background:radial-gradient(ellipse at 50% 46%,rgba(8,15,36,.10) 0%,rgba(6,11,28,.58) 68%,rgba(4,8,20,.84) 100%)!important;image-rendering:auto}
-#login,#menu{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-
-/* Modern sleek vector buttons (replacing flat pixel boxes in login & menu) */
-#login .btn,#menu .btn,#lbmodal .btn{
- font-family:"Pretendard Variable",Pretendard,sans-serif;font-weight:800;letter-spacing:-.01em;
- border-radius:14px;border:1px solid rgba(255,244,180,.55);color:#1d1100;
- background:linear-gradient(135deg,#ffe97d 0%,#ffb534 52%,#ff8c1a 100%);
- box-shadow:0 8px 24px rgba(255,156,36,.38),inset 0 1px 0 rgba(255,255,255,.75);
- transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,filter .16s;position:relative;overflow:hidden}
-#login .btn:hover,#menu .btn:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 12px 28px rgba(255,156,36,.5),inset 0 1px 0 rgba(255,255,255,.85)}
-#login .btn:active,#menu .btn:active{transform:translateY(1px) scale(.985);box-shadow:0 4px 12px rgba(255,156,36,.3)}
-#login .btn.big,#menu .btn.big{border-radius:18px;font-size:21px;padding:15px 32px}
-#login .btn.big::before,#menu #startbtn::before{
- content:"";position:absolute;top:0;left:-120%;width:70%;height:100%;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
- transform:skewX(-24deg);animation:btnSheen 3.4s ease-in-out infinite}
-@keyframes btnSheen{0%,55%{left:-120%}100%{left:160%}}
-#login .btn.sub,#menu .btn.sub,#lbmodal .btn.sub{
- background:rgba(20,33,72,.72);color:#eaf1ff;border:1px solid rgba(120,165,255,.32);
- backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
- box-shadow:0 6px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
-
-/* ===== TITLE / LOGIN SCREEN ===== */
-#login .title-logo{margin-top:3.5vh;text-align:left;padding-left:1vw}
-#login .logo{display:flex;align-items:baseline;gap:12px;filter:drop-shadow(0 14px 32px rgba(0,0,0,.65))}
-#login .logo-sd{
- font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-size:clamp(46px,6.2vw,84px);
- background:linear-gradient(180deg,#fff6b8 0%,#ffd24c 48%,#ff851b 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;letter-spacing:-.02em}
-#login .logo-main{
- font-family:"Black Han Sans","Pretendard Variable",sans-serif;font-size:clamp(46px,6.2vw,84px);
- background:linear-gradient(180deg,#ffffff 0%,#9efcf2 52%,#2ad8ff 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;letter-spacing:-.02em}
-#login .logo-main::before,#login .logo-main::after{display:none!important}
-#login .logo-ribbon{
- display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:7px 18px;border-radius:999px;
- background:linear-gradient(90deg,rgba(46,230,214,.22),rgba(160,107,255,.24));
- border:1px solid rgba(110,245,235,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
- box-shadow:0 8px 24px rgba(0,0,0,.35);color:#e9fbff;font-family:"Pretendard Variable",sans-serif;font-weight:700;font-size:14.5px;text-shadow:none}
-#login .title-foot{
- font-family:"Pretendard Variable",sans-serif;font-weight:600;font-size:12.5px;letter-spacing:.08em;
- color:rgba(195,215,255,.68);text-shadow:0 2px 8px rgba(0,0,0,.6)}
-#login .loginpanel{
- background:linear-gradient(165deg,rgba(16,27,58,.72) 0%,rgba(9,15,36,.84) 100%)!important;
- border:1px solid rgba(110,235,255,.32)!important;border-radius:26px!important;
- backdrop-filter:blur(24px) saturate(150%)!important;-webkit-backdrop-filter:blur(24px) saturate(150%)!important;
- box-shadow:0 28px 70px rgba(0,0,0,.62),0 0 40px rgba(46,230,214,.12),inset 0 1px 0 rgba(255,255,255,.18)!important;
- padding:28px 28px 24px!important}
-#login .loginpanel::before,#login .loginpanel::after{display:none!important}
-#login .lp-title{
- font-family:"Pretendard Variable",sans-serif!important;font-weight:900!important;font-size:24px!important;
- color:#fff!important;letter-spacing:-.02em!important;text-shadow:none!important;margin-bottom:16px!important}
-#login .logintabs{
- background:rgba(5,10,26,.6)!important;border:1px solid rgba(130,170,255,.18)!important;
- border-radius:14px!important;padding:4px!important}
-#login .logintabs button{
- font-family:"Pretendard Variable",sans-serif!important;font-weight:800;font-size:14.5px;
- border-radius:11px!important;color:#93a8d8;transition:all .18s}
-#login .logintabs button.sel{
- background:linear-gradient(135deg,#38f2e2,#1cb5e0)!important;color:#042229!important;
- box-shadow:0 4px 14px rgba(46,230,214,.38)!important}
-#login .field label{font-family:"Pretendard Variable",sans-serif;font-weight:700;font-size:12.5px;color:#b2c7f5}
-#login .field input{
- font-family:"Pretendard Variable",sans-serif!important;font-weight:600;font-size:15px;
- background:rgba(6,11,28,.66)!important;border:1.5px solid rgba(120,160,245,.25)!important;
- border-radius:13px!important;padding:12px 14px!important;transition:border-color .18s,box-shadow .18s}
-#login .field input:focus{border-color:#38f2e2!important;box-shadow:0 0 0 3px rgba(56,242,226,.18)!important;outline:none}
-#login .importbox summary{font-family:"Pretendard Variable",sans-serif;font-weight:700;border-radius:12px}
-
-/* ===== MAIN MENU TOP BAR & BOTTOM DOCK ===== */
-#menu .mtop{
- padding:8px 12px;margin-top:6px;border-radius:20px;
- background:linear-gradient(180deg,rgba(16,28,62,.68),rgba(10,18,42,.58));
- border:1px solid rgba(135,180,255,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
- box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12)}
-#menu .mavatar{
- width:48px;height:48px;border-radius:15px;border:2px solid #38f2e2;
- background:radial-gradient(circle at 50% 35%,#29458a,#0d1736);
- box-shadow:0 0 16px rgba(56,242,226,.35);image-rendering:auto;object-fit:cover;object-position:50% 18%}
-#menu .profilechip{font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em}
-#menu .mprog{
- height:18px;border-radius:999px;background:rgba(6,11,28,.78);border:1px solid rgba(120,170,255,.28)}
-#menu .mprog i{background:linear-gradient(90deg,#2ee6d6,#3ea6ff);border-radius:999px}
-#menu .mprog span{font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:11px;line-height:16px}
-#menu .mtop .goldpill{
- background:rgba(8,14,34,.68);border:1px solid rgba(255,215,95,.32);border-radius:999px;
- backdrop-filter:blur(10px);font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:15.5px;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-#menu .mtop .rubypill{border-color:rgba(255,110,175,.38);color:#ff9ec7}
-#menu .subnav button{
- width:62px;height:48px;border-radius:14px;
- background:rgba(18,31,68,.68);border:1px solid rgba(130,175,255,.24);
- box-shadow:0 4px 12px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.1);
- font-family:"Pretendard Variable",sans-serif;font-weight:700;font-size:11px;color:#d6e4ff;
- transition:transform .15s,background .15s,border-color .15s}
-#menu .subnav button:hover{transform:translateY(-2px);border-color:rgba(95,245,232,.55);background:rgba(26,44,94,.82)}
-#menu .subnav button.sel{
- background:linear-gradient(135deg,#38f2e2,#25a8ff);border-color:#a8fff7;color:#042028;font-weight:900;
- box-shadow:0 6px 18px rgba(46,230,214,.4)}
-#menu .subnav .navbadge{border-radius:999px;font-family:"Pretendard Variable",sans-serif;font-weight:900}
-
-/* Floating Glass Bottom Navigation Dock */
-#menu .tabs{
- gap:10px;padding:8px 8px calc(8px + var(--bottom));margin-bottom:2px}
-#menu .tabs button{
- border-radius:18px;min-height:56px;
- background:linear-gradient(180deg,rgba(19,32,70,.76),rgba(11,19,44,.84));
- border:1px solid rgba(130,175,255,.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
- box-shadow:0 8px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
- font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:13.5px;color:#bfd2ff;
- transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,box-shadow .16s}
-#menu .tabs button:hover{transform:translateY(-2px);border-color:rgba(95,245,232,.48);color:#fff}
-#menu .tabs button.sel{
- background:linear-gradient(165deg,rgba(38,76,158,.88),rgba(20,42,96,.92));
- border-color:#4df5e6;color:#fff;box-shadow:0 8px 24px rgba(46,230,214,.28),inset 0 1px 0 rgba(255,255,255,.24)}
-#menu .tabs .tab-battle{
- min-height:70px;margin-top:-16px;border-radius:22px;
- background:linear-gradient(135deg,#ffe77a 0%,#ffb22e 52%,#ff7b1c 100%)!important;
- border:1.5px solid rgba(255,250,210,.85)!important;color:#231100!important;
- font-size:17px;font-weight:900;
- box-shadow:0 12px 30px rgba(255,148,32,.48),inset 0 2px 0 rgba(255,255,255,.75)!important}
-
-/* ===== LOBBY (#tab-play) GLASS PANELS & 3D VIEWPORT ===== */
-#menu .pbox{
- background:linear-gradient(165deg,rgba(15,26,58,.62),rgba(9,16,38,.72));
- border:1px solid rgba(130,175,255,.22);border-radius:20px;
- backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
- box-shadow:0 14px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12)}
-#menu h2.sec{
- font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:14px;
- letter-spacing:.06em;text-transform:uppercase;color:#93b4ff}
-#menu .lobby .modecard{
- background:rgba(12,21,48,.58);border:1.5px solid rgba(125,165,245,.2);border-radius:15px;
- transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
-#menu .lobby .modecard:hover{transform:translateX(2px);border-color:rgba(95,245,232,.45)}
-#menu .lobby .modecard.sel{
- background:linear-gradient(135deg,rgba(32,78,122,.72),rgba(18,38,82,.82));
- border-color:#38f2e2;box-shadow:0 6px 20px rgba(46,230,214,.22),inset 0 1px 0 rgba(255,255,255,.18)}
-#menu .lobby .modecard h3{font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:15.5px}
-#menu .lobby .pdiff .seg button{
- font-family:"Pretendard Variable",sans-serif;font-weight:800;border-radius:13px;
- background:rgba(10,18,42,.58);border:1.5px solid rgba(125,165,245,.2);transition:all .15s}
-#menu .lobby .pdiff .seg button.sel{
- background:linear-gradient(135deg,rgba(255,176,58,.28),rgba(140,68,220,.28));
- border-color:#ffb84d;color:#fff;box-shadow:0 4px 16px rgba(255,176,58,.25)}
-
-/* 3D Hero Cards on the Right */
-#menu .lobby .herocard{
- background:rgba(11,20,46,.58);border:1.5px solid rgba(125,165,245,.2);border-radius:16px;
- padding:6px 10px 6px 6px;gap:10px;transition:transform .16s,border-color .16s,box-shadow .16s,background .16s}
-#menu .lobby .herocard:hover{transform:translateX(-2px);border-color:rgba(130,200,255,.45)}
-#menu .lobby .herocard.sel{
- background:linear-gradient(135deg,rgba(30,72,126,.78),rgba(16,32,74,.86));
- border-color:#38f2e2;box-shadow:0 8px 24px rgba(46,230,214,.25),inset 0 1px 0 rgba(255,255,255,.2)}
-#menu .lobby .herocard.sel::before{
- border-radius:999px;background:linear-gradient(135deg,#38f2e2,#28b8ff);color:#032229;
- font-family:"Pretendard Variable",sans-serif;font-weight:900;padding:1px 8px}
-#menu .lobby .herocard .hero3d-thumb{
- width:62px;height:62px;border-radius:14px;flex:none;object-fit:cover;image-rendering:auto;
- background:radial-gradient(circle at 50% 38%,rgba(80,150,255,.32),rgba(8,14,34,.85));
- border:1px solid rgba(150,200,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
-#menu .lobby .herocard.sel .hero3d-thumb{
- border-color:#5ff5e8;box-shadow:0 0 16px rgba(46,230,214,.35)}
-#menu .lobby .herotext h3{font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:16.5px}
-#menu .lobby .herotext .role{font-family:"Pretendard Variable",sans-serif;font-weight:700}
-
-/* Center 3D Stage Showcase Window */
-body.has-3d .ss-dio{
- background:radial-gradient(ellipse at 50% 55%,rgba(20,40,90,0) 35%,rgba(6,12,30,.46) 100%)!important;
- border:1px solid rgba(130,210,255,.28)!important;border-radius:24px!important;
- box-shadow:inset 0 0 40px rgba(46,230,214,.08),0 14px 36px rgba(0,0,0,.32)!important;
- cursor:grab;image-rendering:auto}
-body.has-3d .ss-dio:active{cursor:grabbing}
-body.has-3d .ss-dio::after{display:none!important}
-body.has-3d .ss-hero{display:none!important}
-body.has-3d .ss-boss{
- left:auto;right:14px;top:12px;bottom:auto;height:56px;width:56px;max-width:none;
- padding:5px;border-radius:16px;background:rgba(10,18,44,.72);border:1px solid rgba(255,110,140,.45);
- backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
-.ss-3dhint{
- display:none;position:absolute;left:14px;bottom:12px;z-index:3;
- padding:5px 12px;border-radius:999px;background:rgba(8,15,36,.64);border:1px solid rgba(130,185,255,.24);
- backdrop-filter:blur(10px);color:rgba(215,232,255,.82);font-size:11.5px;font-weight:600;pointer-events:none}
-body.has-3d .ss-3dhint{display:inline-flex;align-items:center;gap:5px}
-#menu .ss-title small{
- font-family:"Pretendard Variable",sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;
- padding:3px 10px;border-radius:999px;background:rgba(46,230,214,.16);border:1px solid rgba(46,230,214,.4);color:#7efbf0}
-#menu .ss-title b{
- font-family:"Pretendard Variable",sans-serif;font-weight:900;letter-spacing:-.02em;
- text-shadow:0 4px 18px rgba(0,0,0,.65)}
-#menu .ss-badge{
- left:14px;top:12px;transform:none;border-radius:999px;padding:5px 14px;
- background:rgba(8,15,36,.72);border:1px solid rgba(135,185,255,.32);backdrop-filter:blur(10px);
- font-family:"Pretendard Variable",sans-serif;font-weight:700;font-size:12.5px}
-#menu .ss-arrow{
- width:44px;height:44px;border-radius:50%;
- background:rgba(10,20,48,.68);border:1px solid rgba(110,240,255,.42);backdrop-filter:blur(10px);
- color:#8ffaf0;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.38);transition:transform .15s,background .15s}
-#menu .ss-arrow:not(:disabled):hover{background:rgba(30,68,128,.85);transform:translateY(-50%) scale(1.08)}
-#menu .ss-list{
- border-radius:999px;padding:7px 16px;
- background:rgba(12,24,56,.76);border:1px solid rgba(135,185,255,.35);backdrop-filter:blur(10px);
- font-family:"Pretendard Variable",sans-serif;font-weight:700;font-size:12.5px;transition:all .15s}
-#menu .ss-list:hover{border-color:#5ff5e8;background:rgba(24,48,104,.88)}
-#menu .ss-pips i{width:8px;height:8px;border-radius:999px;background:rgba(140,175,245,.28);transition:all .2s}
-#menu .ss-pips i.done{background:#3ce695}
-#menu .ss-pips i.on{width:24px;background:linear-gradient(90deg,#ffd34d,#ff9a2e);box-shadow:0 0 10px rgba(255,190,60,.6)}
-#menu .lobby .startbar{
- background:linear-gradient(165deg,rgba(15,26,58,.74),rgba(9,16,38,.84));
- border:1px solid rgba(135,185,255,.26);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
- padding:8px 10px 8px 16px;box-shadow:0 14px 32px rgba(0,0,0,.38)}
-#menu .lobby .pstages{
- background:linear-gradient(165deg,rgba(14,24,56,.92),rgba(8,14,34,.95));
- border:1px solid rgba(100,235,255,.42);border-radius:24px;backdrop-filter:blur(22px)}
-#menu .stagetile{border-radius:14px;border:1.5px solid rgba(130,175,255,.25);image-rendering:auto}
-#menu .stagetile .stagenum{font-family:"Pretendard Variable",sans-serif;font-weight:900;font-size:16px}
-</style>
 </head>
 <body>
 <canvas id="game"></canvas>
-<canvas id="bg3d" aria-hidden="true"></canvas>
 <div id="lowhp"></div>
 
 <!-- HUD -->
@@ -1875,8 +1651,6 @@ body.has-3d .ss-3dhint{display:inline-flex;align-items:center;gap:5px}
 </div>
 
 <script src="config.js?v=2.1.1"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="px/lobby3d.js"></script>
 <script src="px/engine.js"></script>
 <script src="px/gl.js"></script>
 <script src="px/heroes.js"></script>
@@ -2013,7 +1787,7 @@ const META=[
  {id:"skip",name:"건너뛰기권",icon:"skip",desc:"판마다 레벨업 건너뛰기 1회 무료 (체력 +30)",cost:[500,1400,3200],grp:2},
 ];
 const META_GROUPS=["기본 강화","특별 능력 · 단계는 적지만 아주 강해요","레벨업 이용권"];
-const APP_VERSION="2.2-anti";
+const APP_VERSION="2.1.1-anti";
 /* check(r): r is the current run, so those are only looked at during/after a run.
    check() without an argument only reads the account and can be met anywhere (shop, quiz, gacha...).
    prog() -> [now, goal] draws a progress bar. reward = gold. */
@@ -4260,19 +4034,15 @@ function updateHud(){
 function renderLobby(){
  const n=meta.cleared.filter(Boolean).length, ch=CHARS[sel.char];
  $("mprogfill").style.width=(n/12*100)+"%"; $("mprogtxt").textContent="스토리 "+n+" / 12";
- const av=$("mavatar"), p3d=window.Lobby3D&&Lobby3D.portrait&&Lobby3D.portrait(sel.char);
- const avKey=ch.id+(p3d?":3d":"");
- if(av.dataset.h!==avKey){ av.dataset.h=avKey; av.src=p3d||pxImg.hero(ch.id); }
+ const av=$("mavatar"); if(av.dataset.h!==ch.id){ av.dataset.h=ch.id; av.src=pxImg.hero(ch.id); }
  const show=$("stageshow"), endl=sel.mode==="endless", s=endl?COURSE[0]:sel.stage, st=STAGES[s];
- if(window.Lobby3D)Lobby3D.sync({sel});
  if(sel.mode==="quiz"){ show.innerHTML=""; return; }
  const prevOk=!endl&&sel.stage>0, nextOk=!endl&&sel.stage<Math.min(11,meta.unlocked);
- show.innerHTML='<div class="ss-title">'+(endl?'<small>ENDLESS</small><b>무한 아레나</b>':'<small>'+(s>=11?"FINAL CHAPTER":"CHAPTER "+(s+1))+'</small><b>'+esc(st.short)+"</b>")+"</div>"
+ show.innerHTML='<div class="ss-title">'+(endl?'<small>모두 같은 코스</small><b>무한 모드</b>':'<small>'+(s>=11?"최종장":(s+1)+"장")+'</small><b>'+esc(st.short)+"</b>")+"</div>"
   +'<div class="ss-dio" style="background-image:url('+pxImg.map(s)+')">'
-  +'<img class="ss-boss" src="'+pxImg.boss(s)+'" title="보스: '+esc(st.bossName)+'" alt="'+esc(st.bossName)+'">'
+  +'<img class="ss-boss" src="'+pxImg.boss(s)+'" alt="'+esc(st.bossName)+'">'
   +'<div class="ss-hero">'+pxHeroHtml(ch.id,"",ch.name)+"</div>"
-  +'<span class="ss-badge'+(meta.cleared[s]&&!endl?" done":"")+'">'+(endl?"최고 생존 "+(meta.records.endlessBest?fmtTime(meta.records.endlessBest):"기록 없음"):meta.cleared[s]?"✓ 스테이지 클리어":"보스 · "+esc(st.bossName))+"</span>"
-  +'<span class="ss-3dhint">↔ 드래그 회전 · 터치 액션</span>'
+  +'<span class="ss-badge'+(meta.cleared[s]&&!endl?" done":"")+'">'+(endl?"최고 "+(meta.records.endlessBest?fmtTime(meta.records.endlessBest):"기록 없음"):meta.cleared[s]?"✓ 클리어":"보스 "+esc(st.bossName))+"</span>"
   +(endl?"":'<button class="ss-arrow l" data-ss="-1" '+(prevOk?"":"disabled")+' aria-label="이전 스테이지">◀</button><button class="ss-arrow r" data-ss="1" '+(nextOk?"":"disabled")+' aria-label="다음 스테이지">▶</button>')
   +'<button class="ss-list" id="sslist">'+(endl?"코스 보기":"스테이지 목록")+"</button></div>"
   +(endl?"":'<div class="ss-pips">'+STAGES.map((_,i)=>'<i class="'+(i===sel.stage?"on ":"")+(meta.cleared[i]?"done ":"")+(i>meta.unlocked?"lock":"")+'"></i>').join("")+"</div>");
@@ -4303,14 +4073,13 @@ function renderMenu(){
  document.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{
    sel.mode=el.dataset.mode;AudioSys.init();AudioSys.play("click");renderMenu();});
  // characters
- $("chargrid").innerHTML=CHARS.map((ch,i)=>{
-  const p3=window.Lobby3D&&Lobby3D.portrait&&Lobby3D.portrait(i);
-  return '<button class="herocard'+(sel.char===i?" sel":"")+'" data-char="'+i+'">'
-  +(p3?'<img class="hero3d-thumb" src="'+p3+'" alt="'+ch.name+'">':pxHeroHtml(ch.id,"",ch.name))
+ $("chargrid").innerHTML=CHARS.map((ch,i)=>
+  '<button class="herocard'+(sel.char===i?" sel":"")+'" data-char="'+i+'">'
+  +pxHeroHtml(ch.id,"",ch.name)
   +'<div class="herotext"><h3>'+ch.name+"</h3><div class='role'>"+iconImg(ch.weapon)+ch.role+"</div>"
-  +"<div class='stats'>"+ch.stat+"</div></div></button>";}).join("");
+  +"<div class='stats'>"+ch.stat+"</div></div></button>").join("");
  document.querySelectorAll("[data-char]").forEach(el=>el.onclick=()=>{
-   sel.char=+el.dataset.char;AudioSys.init();AudioSys.play("click");if(window.Lobby3D)Lobby3D.pulseHero();renderMenu();});
+   sel.char=+el.dataset.char;AudioSys.init();AudioSys.play("click");renderMenu();});
  // stages
  const endl=sel.mode==="endless"; $("stagesec").textContent=endl?"무한 코스 (모두 같은 순서)":"스테이지";
  if(sel.stage>meta.unlocked)sel.stage=meta.unlocked;
@@ -6437,7 +6206,7 @@ $("updatebar").onclick=e=>{ e.currentTarget.blur();
 $("appver").textContent=APP_VERSION;
 setTimeout(checkUpdate,4000); setInterval(checkUpdate,180000);
 document.addEventListener("visibilitychange",()=>{ if(!document.hidden)checkUpdate(); });
-window.SD={get G(){return G},get screen(){return screen},get meta(){return meta},startRun,sel,profiles,refresh3DUI:()=>{if(screen==="menu")renderMenu();}};
+window.SD={get G(){return G},get screen(){return screen},get meta(){return meta},startRun,sel,profiles};
 window.LAB=window.SD;
 </script>
 <script src="tutorial.js"></script>
