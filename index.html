@@ -1650,7 +1650,7 @@ body.evolving #toast,body.evolving #banner{visibility:hidden}
   </div>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js?v=2.1.1"></script>
 <script src="px/engine.js"></script>
 <script src="px/gl.js"></script>
 <script src="px/heroes.js"></script>
@@ -1787,7 +1787,7 @@ const META=[
  {id:"skip",name:"건너뛰기권",icon:"skip",desc:"판마다 레벨업 건너뛰기 1회 무료 (체력 +30)",cost:[500,1400,3200],grp:2},
 ];
 const META_GROUPS=["기본 강화","특별 능력 · 단계는 적지만 아주 강해요","레벨업 이용권"];
-const APP_VERSION="2.1-anti";
+const APP_VERSION="2.1.1-anti";
 /* check(r): r is the current run, so those are only looked at during/after a run.
    check() without an argument only reads the account and can be met anywhere (shop, quiz, gacha...).
    prog() -> [now, goal] draws a progress bar. reward = gold. */
@@ -5704,7 +5704,7 @@ function hashPass(str){ let h=5381; const s2="sd-survivor:"+str;
   return h.toString(36); }
 function profileKey(cls,name){return cls.trim()+"|"+name.trim();}
 /* teacher test account: everything unlocked, gold/ruby topped up, kept off the leaderboard */
-const MASTER={cls:"선생님",name:"마스터",hash:"1ed2o8x"};
+const MASTER={cls:"선생님",name:"마스터",hash:"1gv6cap"};
 function isMaster(){ return !!(currentProfile&&currentProfile.master); }
 function grantMaster(m){
  m.cleared=Array.from({length:12},()=>true); m.unlocked=11;
