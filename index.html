@@ -554,21 +554,86 @@ body.touch #hpwrap{bottom:calc(16px + var(--bottom));left:50%;transform:translat
 }
 /* leaderboard */
 #tab-leaderboard.on{display:flex;flex-direction:column;overflow:hidden}
-.lbtools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
-.lbtools .lbcats{margin:0}
+.lbtools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.lbtools .lbcats{margin:0;gap:6px}
+.lbtools .lbcats button{padding:7px 13px;font-size:15px}
+.lbtools .lbcats button[data-lbcat="classwar"]{border-color:#8c6a18;color:#ffe28a}
+.lbtools .lbcats button[data-lbcat="classwar"].sel{background:linear-gradient(180deg,#ffe066,#ffb03a);border-color:var(--gold);color:#2b1800}
 .lbright{display:flex;gap:8px;align-items:center}
-#lbscope{background:var(--panel);color:#fff;border:2px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;
- font-family:Galmuri11,"Jua",sans-serif;font-size:16px;font-weight:700}
-.lbrefresh{background:var(--panel);border:2px solid var(--cyan);color:var(--cyan);border-radius:4px;padding:8px 16px;min-height:44px;
- font-family:Galmuri11,"Jua",sans-serif;font-size:16px;font-weight:700}
+#lbscope{background:var(--panel);color:#fff;border:2px solid var(--line);border-radius:4px;padding:8px 12px;min-height:42px;
+ font-family:Galmuri11,"Jua",sans-serif;font-size:15px;font-weight:700}
+.lbrefresh{background:var(--panel);border:2px solid var(--cyan);color:var(--cyan);border-radius:4px;padding:8px 14px;min-height:42px;
+ font-family:Galmuri11,"Jua",sans-serif;font-size:15px;font-weight:700}
 .lbrefresh:disabled{opacity:.5}
-.lbsub{margin:8px 2px;font-size:13px;flex:none}
+.lbsub{margin:6px 2px;font-size:12.5px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .lbstatus{color:var(--dim)}.lbstatus.ok{color:var(--green)}.lbstatus.err{color:#ff8098}
+.lbticker{flex:1;min-width:220px;max-width:620px;background:rgba(16,28,62,.85);border:1.5px solid var(--line);border-radius:4px;
+ padding:4px 10px;color:#dbe7ff;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.lbticker b{color:var(--gold)}
+.lbticker .tk-tag{color:var(--cyan);font-weight:800;margin-right:6px}
 .lblist{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
-.lblist .lbrow{grid-template-columns:44px minmax(150px,1fr) 2.4fr;padding:8px 14px;margin-bottom:8px}
-.lblist .lbwho img{width:44px;height:44px}
+.lblist .lbrow{grid-template-columns:44px minmax(195px,1.25fr) 2.25fr;padding:8px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .12s,transform .08s}
+.lblist .lbrow:hover{border-color:#4d6ec9}
+.lblist .lbrow.me:hover{border-color:var(--cyan)}
+.lblist .lbrow:active{transform:translateY(1px)}
+.lblist .lbwho img.lbhero{width:46px;height:46px}
 .lblist .lbrank{font-size:22px}
 .lbempty{color:var(--dim);margin:12px 4px}
+.lbpwr{display:inline-block;background:#1a2958;border:1px solid #415da8;color:#9fd8ff;font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+.lbchips{display:flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.lbchip{position:relative;width:24px;height:24px;border-radius:4px;background:#0b1430;border:1.5px solid #2b3f7d;display:inline-grid;place-items:center;flex:none}
+.lbchip img{width:18px;height:18px;image-rendering:pixelated;object-fit:contain;filter:none}
+.lbchip.evo{border-color:var(--gold);background:#2a200c;box-shadow:0 0 6px rgba(255,211,77,.35)}
+.lbchip.evo::after{content:"★";position:absolute;right:-3px;bottom:-4px;font-size:9px;color:var(--gold);text-shadow:0 1px 2px #000}
+.lbchip.g-1{border-color:#7cc7ff}.lbchip.g-2{border-color:#c4a1ff}.lbchip.g-3{border-color:#ffd34d}.lbchip.g-4{border-color:#ff6a3d;background:#2c120b;box-shadow:0 0 6px rgba(255,106,61,.45)}
+.lbchip i{position:absolute;right:-2px;bottom:-3px;font:900 9px Galmuri11,sans-serif;color:#fff;text-shadow:1px 1px 0 #000,-1px 1px 0 #000}
+.lbchip-sep{width:1px;height:16px;background:var(--line);margin:0 2px}
+.lbhint{font-size:11px;color:#6f84b8}
+/* class war cards */
+.lbclass{display:grid;grid-template-columns:48px minmax(170px,1.15fr) 2.35fr;gap:12px;align-items:center;
+ background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:8px;cursor:pointer;transition:border-color .12s}
+.lbclass:hover{border-color:var(--gold)}
+.lbclass.top1{border-color:var(--gold);background:linear-gradient(180deg,#2c250e,var(--panel))}
+.lbclass.me{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(46,230,214,.28)}
+.lbbar{height:7px;background:#0b1430;border:1px solid #263971;border-radius:4px;overflow:hidden;margin-top:5px}
+.lbbar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold))}
+.lbace{display:inline-flex;align-items:center;gap:5px;margin-top:4px;font-size:12px;color:#dbe7ff}
+.lbace img{width:22px;height:22px;image-rendering:pixelated;object-fit:contain}
+/* build inspector modal */
+#lbmodal .panel{width:min(760px,96vw);text-align:left;padding:20px 22px}
+.lbm-top{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:2px solid var(--line)}
+.lbm-hero{width:76px;height:76px;border-radius:8px;background:#0b1430;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.lbm-hero img{width:62px;height:62px;image-rendering:pixelated;object-fit:contain}
+.lbm-who{flex:1;min-width:0}
+.lbm-who h3{margin:0;font-family:Galmuri11,"Jua",sans-serif;font-size:23px;color:#fff}
+.lbm-who p{margin:4px 0 0;color:var(--dim);font-size:13.5px}
+.lbm-sec{font-family:Galmuri11,"Jua",sans-serif;font-size:15px;color:var(--cyan);margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
+.lbm-wpns{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.lbm-w{display:flex;align-items:center;gap:8px;background:#0d1736;border:2px solid var(--line);border-radius:5px;padding:7px 9px}
+.lbm-w.evo{border-color:var(--gold);background:linear-gradient(180deg,#2a210c,#111a3a)}
+.lbm-w img{width:30px;height:30px;image-rendering:pixelated;flex:none}
+.lbm-w b{display:block;font-size:13px;color:#fff;line-height:1.25}
+.lbm-w small{color:var(--dim);font-size:11.5px}
+.lbm-w.evo small{color:var(--gold);font-weight:800}
+.lbm-gears{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lbm-g{background:#0d1736;border:2px solid var(--line);border-radius:5px;padding:8px 6px;text-align:center;min-width:0}
+.lbm-g.r-1{border-color:#7cc7ff}.lbm-g.r-2{border-color:#c4a1ff}.lbm-g.r-3{border-color:#ffd34d}.lbm-g.r-4{border-color:#ff6a3d;background:linear-gradient(180deg,#30130a,#121833)}
+.lbm-g .gic{position:relative;width:40px;height:40px;margin:0 auto 4px;display:grid;place-items:center;background:#081028;border-radius:5px}
+.lbm-g .gic img{width:32px;height:32px;image-rendering:pixelated}
+.lbm-g .gic i{position:absolute;right:2px;bottom:0;font:900 11px Galmuri11,sans-serif;color:var(--gold);text-shadow:1px 1px 0 #000}
+.lbm-g b{display:block;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbm-g small{display:block;font-size:10.5px;color:var(--dim);margin-top:2px;line-height:1.3}
+.lbm-g .gsp{color:#ffe08a;font-size:10.5px;margin-top:3px;line-height:1.25}
+.lbm-recs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.lbm-recs div{background:#0d1736;border:1.5px solid var(--line);border-radius:5px;padding:8px 10px;text-align:center}
+.lbm-recs b{display:block;font-family:Galmuri11,"Jua",sans-serif;font-size:17px;color:#fff}
+.lbm-recs span{font-size:11.5px;color:var(--dim)}
+@media (max-width:760px){
+ .lblist .lbrow,.lbclass{grid-template-columns:40px 1fr}
+ .lblist .lbstats,.lbclass .lbstats{grid-column:1/-1}
+ .lbm-gears{grid-template-columns:repeat(2,1fr)}
+ .lbm-recs{grid-template-columns:repeat(2,1fr)}
+}
 /* portrait tablets & phones: stack the play tab, allow scrolling inside the tab only */
 @media (max-width:899px),(max-aspect-ratio:1/1){
  #tab-play.on{overflow-y:auto}
@@ -1530,6 +1595,8 @@ body.evolving #toast,body.evolving #banner{visibility:hidden}
 
 <!-- GACHA -->
 <div class="overlay" id="gachaov"></div>
+<!-- LEADERBOARD BUILD INSPECTOR -->
+<div class="overlay" id="lbmodal"></div>
 
 <!-- LEVEL UP -->
 <div class="overlay" id="levelup">
@@ -1720,7 +1787,7 @@ const META=[
  {id:"skip",name:"건너뛰기권",icon:"skip",desc:"판마다 레벨업 건너뛰기 1회 무료 (체력 +30)",cost:[500,1400,3200],grp:2},
 ];
 const META_GROUPS=["기본 강화","특별 능력 · 단계는 적지만 아주 강해요","레벨업 이용권"];
-const APP_VERSION="2.0";
+const APP_VERSION="2.1-anti";
 /* check(r): r is the current run, so those are only looked at during/after a run.
    check() without an argument only reads the account and can be met anywhere (shop, quiz, gacha...).
    prog() -> [now, goal] draws a progress bar. reward = gold. */
@@ -1829,7 +1896,7 @@ function makeMeta(){return {gold:100,ruby:0,codex:{mon:{},monSeen:{},boss:{},bos
  missionItemV2:true,records:{runs:0,kills:0,bestTime:0,bestLevel:0,bossKills:0,evolutions:0,goldEarned:0,
   endlessBest:0,endlessKills:0,itemsFound:0,bestRarity:-1,
   bestStage:-1,bestStageDiff:0,bestStageClear:false,
-  bestRunKills:0,bestRunKillsStage:-1,bestRunGold:0,bestRunGoldStage:-1,quizRuns:0,quizCorrect:0,quizBest:0,quizClears:0}};}
+  bestRunKills:0,bestRunKillsStage:-1,bestRunGold:0,bestRunGoldStage:-1,bestWpns:"",quizRuns:0,quizCorrect:0,quizBest:0,quizClears:0}};}
 let meta=makeMeta();
 let currentProfile=null; // {cls,name,passHash}
 const profiles={}; // key -> {cls,name,passHash,meta,sel} — kept in localStorage on this device (see STORE_KEY); save codes move it between devices
@@ -4297,17 +4364,85 @@ function renderMissions(){
     return '<h2 class="sec shophead">'+c+" <small>"+ms.filter(m=>meta.missionsDone[m.id]).length+" / "+ms.length+"</small></h2>"+ms.map(row).join(""); }).join("");
 }
 /* ---- leaderboard: online board (Google Sheets via Apps Script, see config.js)
-   merged with every profile saved on this device; ranked four ways ---- */
+   anti edition: weapon & gear build snapshots, science quiz ranking, live run ticker, and class war ---- */
 const LB_URL=((window.SD_CONFIG&&window.SD_CONFIG.leaderboardUrl)||"").trim();
-const lbOnline={rows:[],at:0,state:LB_URL?"idle":"off",busy:false}; // state: off | idle | ok | error
-let lbCat="stage",lbScope="all",pendingUploads=[];
+const lbOnline={rows:[],recent:[],at:0,state:LB_URL?"idle":"off",busy:false,tickIdx:0}; // state: off | idle | ok | error
+let lbCat="stage",lbScope="all",pendingUploads=[],lastGearSig="";
 function stageLabel(i){ return i>=11?"최종장":(i+1)+"장"; }
+function snapWeaponsFromGame(g){
+ if(!g||!g.weapons)return "";
+ return Object.keys(g.weapons).filter(id=>WEAPONS[id])
+  .sort((a,b)=>((g.weapons[b].evo?100:0)+(g.weapons[b].lv||1))-((g.weapons[a].evo?100:0)+(g.weapons[a].lv||1)))
+  .slice(0,6).map(id=>id+(g.weapons[id].evo?"*":":"+(g.weapons[id].lv||1))).join(",");
+}
+function wpnsScore(code){
+ if(!code)return 0;
+ return String(code).split(",").reduce((s,p)=>s+(p.includes("*")?20:(+p.split(":")[1]||1)),0);
+}
+function parseWpns(code){
+ if(!code)return [];
+ const out=[];
+ for(const raw of String(code).split(",")){
+  const evo=raw.includes("*"), [id,lvStr]=raw.replace("*","").split(":");
+  if(!WEAPONS[id])continue;
+  out.push({id,evo,lv:evo?6:Math.max(1,+lvStr||1),name:evo?WEAPONS[id].evoName:WEAPONS[id].name});
+ }
+ return out;
+}
+function snapEquippedOf(m){
+ if(!m||!m.equipped||!Array.isArray(m.inventory))return {gearPower:0,gear:""};
+ let gearPower=0; const parts=[];
+ for(const slot of ["weapon","armor","boots","amulet","ring"]){
+  const it=m.inventory.find(x=>x.id===m.equipped[slot]);
+  if(!it)continue;
+  gearPower+=itemPower(it);
+  const k=window.ItemArt?ItemArt.key(it):(slot+":0");
+  if(k)parts.push(k+"~"+(it.rarity||0)+"~"+(it.plus||0)+"~"+(it.sp||""));
+ }
+ return {gearPower,gear:parts.join("|")};
+}
+function parseGearCode(code){
+ if(!code)return [];
+ const out=[];
+ for(const part of String(code).split("|")){
+  const [artKey,rStr,pStr,spRaw]=part.split("~");
+  if(!artKey)continue;
+  const rarity=clamp(+rStr||0,0,4), plus=clamp(+pStr||0,0,9), sp=(spRaw||"").trim();
+  const spDef=sp&&window.Gear&&Gear.SP[sp]?Gear.SP[sp]:null;
+  let slot="weapon", name="장비";
+  if(artKey.startsWith("sp:")){
+   const kSp=artKey.slice(3), d=window.Gear&&Gear.SP[kSp];
+   slot=d?d.slot:(spDef?spDef.slot:"armor");
+   name=d?d.name:"고대 장비";
+  }else{
+   const [sl,idxStr]=artKey.split(":");
+   if(SLOTS[sl])slot=sl;
+   const baseName=(ITEM_NAMES[slot]&&ITEM_NAMES[slot][+idxStr||0])||(SLOTS[slot]?SLOTS[slot].name:"장비");
+   name=(rarity>=4&&spDef)?spDef.name:((RARITY_PREFIX[rarity]||"")+" "+baseName);
+  }
+  let iconUrl="";
+  try{ if(window.ItemArt)iconUrl=PX.url("item:"+artKey,ItemArt.canvas(artKey),4); }catch(e){}
+  const spLine=spDef?spDef.desc(spDef.v[rarity>=4?1:0]):"";
+  out.push({artKey,slot,rarity,plus,sp,name,iconUrl,spLine});
+ }
+ return out;
+}
+function studentContribScore(r){
+ const st=r.bestStage>=0?r.bestStage+1:0;
+ const stagePts=st*120+(r.bestStageClear?80:0)+(r.bestStageDiff||0)*25;
+ const endlessPts=Math.min(900,Math.floor((r.endlessBest||0)*.8));
+ const killPts=Math.min(600,Math.floor((r.bestRunKills||0)*.15));
+ const quizPts=(r.quizBest||0)*25+(r.quizClears||0)*60+Math.min(400,(r.quizCorrect||0)*4);
+ return 50+stagePts+endlessPts+killPts+quizPts;
+}
 function onlineRowToRec(o){ // sheet row -> same shape as meta.records
  const r=makeMeta().records;
  r.bestStage=o.stage>0?o.stage-1:-1; r.bestStageClear=!!o.clear; r.bestStageDiff=o.diff||0;
  r.bestRunKills=o.kills||0; r.bestRunKillsStage=o.killsStage>0?o.killsStage-1:-1;
  r.bestRunGold=o.gold||0; r.bestRunGoldStage=o.goldStage>0?o.goldStage-1:-1;
  r.endlessBest=o.endless||0; r.endlessKills=o.endlessKills||0; r.runs=o.runs||0;
+ r.quizBest=o.quizBest||0; r.quizClears=o.quizClears||0; r.quizCorrect=o.quizCorrect||0;
+ r.bestWpns=o.wpns||"";
  return r;
 }
 function fetchLeaderboard(force){
@@ -4317,26 +4452,29 @@ function fetchLeaderboard(force){
  fetch(LB_URL+(LB_URL.includes("?")?"&":"?")+"t="+Date.now())
   .then(r=>r.json()).then(d=>{
     if(!d||!d.ok||!Array.isArray(d.rows))throw new Error("bad");
-    lbOnline.rows=d.rows; lbOnline.state="ok"; })
+    lbOnline.rows=d.rows; lbOnline.recent=Array.isArray(d.recent)?d.recent:[]; lbOnline.state="ok"; })
   .catch(()=>{ lbOnline.state="error"; })
   .finally(()=>{ lbOnline.busy=false; lbOnline.at=Date.now(); if(screen==="menu")renderLeaderboard(); });
 }
 function bestPayload(run){
- const r=meta.records;
- return {v:1,cls:currentProfile.cls,name:currentProfile.name,char:sel.char,run:run||null,
+ const r=meta.records, eq=snapEquippedOf(meta);
+ lastGearSig=eq.gear;
+ return {v:2,cls:currentProfile.cls,name:currentProfile.name,char:sel.char,run:run||null,
    best:{bestStage:r.bestStage,bestStageClear:r.bestStageClear,bestStageDiff:r.bestStageDiff,
      bestRunKills:r.bestRunKills,bestRunKillsStage:r.bestRunKillsStage,
      bestRunGold:r.bestRunGold,bestRunGoldStage:r.bestRunGoldStage,
-     endlessBest:r.endlessBest,endlessKills:r.endlessKills,runs:r.runs}};
+     endlessBest:r.endlessBest,endlessKills:r.endlessKills,runs:r.runs,
+     quizBest:r.quizBest||0,quizClears:r.quizClears||0,quizCorrect:r.quizCorrect||0,
+     bestWpns:r.bestWpns||"",gearPower:eq.gearPower,gear:eq.gear}};
 }
 function postRecord(payload){
  return fetch(LB_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)})
   .then(r=>r.json()).then(d=>{ if(!d||!d.ok)throw new Error("rejected"); });
 }
-function uploadRecord(run){ // called when a run ends and when a student logs in
+function uploadRecord(run){ // called when a run/quiz ends, gear changes, and when a student logs in
  if(!LB_URL||!currentProfile||isMaster())return;
  const payload=bestPayload(run);
- postRecord(payload).then(()=>{ lbOnline.at=0; flushUploads(); })
+ postRecord(payload).then(()=>{ lbOnline.at=0; flushUploads(); if(screen==="menu"&&tabOpen("leaderboard"))fetchLeaderboard(true); })
   .catch(()=>{ pendingUploads.push(payload); pendingUploads=pendingUploads.slice(-40); scheduleSave(); });
 }
 let flushing=false;
@@ -4347,21 +4485,51 @@ function flushUploads(){
   .catch(()=>{ flushing=false; });
 }
 setInterval(flushUploads,60000);
+function mergePlayerData(localR,localEq,onlineO){
+ if(!onlineO)return {r:localR,gearPower:localEq.gearPower,gear:localEq.gear};
+ const oR=onlineRowToRec(onlineO), m=Object.assign({},localR);
+ const sk=x=>(x.bestStage+1)*100+(x.bestStageClear?10:0)+(x.bestStageDiff||0);
+ if(sk(oR)>sk(m)){ m.bestStage=oR.bestStage; m.bestStageClear=oR.bestStageClear; m.bestStageDiff=oR.bestStageDiff; }
+ if(oR.bestRunKills>m.bestRunKills){ m.bestRunKills=oR.bestRunKills; m.bestRunKillsStage=oR.bestRunKillsStage; }
+ if(oR.bestRunGold>m.bestRunGold){ m.bestRunGold=oR.bestRunGold; m.bestRunGoldStage=oR.bestRunGoldStage; }
+ m.endlessBest=Math.max(m.endlessBest||0,oR.endlessBest||0);
+ m.endlessKills=Math.max(m.endlessKills||0,oR.endlessKills||0);
+ m.runs=Math.max(m.runs||0,oR.runs||0);
+ m.quizBest=Math.max(m.quizBest||0,oR.quizBest||0);
+ m.quizClears=Math.max(m.quizClears||0,oR.quizClears||0);
+ m.quizCorrect=Math.max(m.quizCorrect||0,oR.quizCorrect||0);
+ if(!m.bestWpns||(oR.bestWpns&&wpnsScore(oR.bestWpns)>wpnsScore(m.bestWpns)))m.bestWpns=oR.bestWpns;
+ const hasLocalGear=!!localEq.gear;
+ return {r:m,gearPower:hasLocalGear?localEq.gearPower:(onlineO.gearPower||0),gear:hasLocalGear?localEq.gear:(onlineO.gear||"")};
+}
 function leaderboardRows(cat){
- const rows=[],seen=new Set();
+ const rows=[],seen=new Set(),onlineMap={};
+ for(const o of lbOnline.rows)onlineMap[profileKey(o.cls,o.name)]=o;
  const myKey=currentProfile?profileKey(currentProfile.cls,currentProfile.name):null;
- const push=(key,cls,name,r,charIdx,online)=>{
+ const push=(key,cls,name,r,charIdx,online,gearPower,gear)=>{
    if(!key||seen.has(key))return; seen.add(key);
-   rows.push({key,cls,name,r,me:key===myKey,online,char:CHARS[charIdx]?charIdx:0}); };
+   rows.push({key,cls,name,r,me:key===myKey,online,char:CHARS[charIdx]?charIdx:0,gearPower:gearPower||0,gear:gear||""}); };
  const localRec=m=>{ const r=Object.assign(makeMeta().records,(m&&m.records)||{});
    if(r.bestStage<0&&m&&Array.isArray(m.cleared)){ let bs=-1;
      m.cleared.forEach((c,i)=>{if(c)bs=i;});
      if(bs>=0){r.bestStage=bs;r.bestStageClear=true;} }
+   if(!r.bestWpns&&m&&m.codex){
+     const evos=Object.keys(m.codex.evo||{}).filter(k=>WEAPONS[k]).map(k=>k+"*");
+     const wpns=Object.keys(m.codex.wpn||{}).filter(k=>WEAPONS[k]&&!(m.codex.evo&&m.codex.evo[k])).map(k=>k+":1");
+     r.bestWpns=evos.concat(wpns).slice(0,5).join(",");
+   }
    return r; };
- if(currentProfile&&!isMaster())push(myKey,currentProfile.cls,currentProfile.name,localRec(meta),sel.char,false);
- for(const o of lbOnline.rows)push(profileKey(o.cls,o.name),o.cls,o.name,onlineRowToRec(o),o.char,true);
+ if(currentProfile&&!isMaster()){
+   const mg=mergePlayerData(localRec(meta),snapEquippedOf(meta),onlineMap[myKey]);
+   push(myKey,currentProfile.cls,currentProfile.name,mg.r,sel.char,!!onlineMap[myKey],mg.gearPower,mg.gear);
+ }
+ for(const o of lbOnline.rows){
+   const k=profileKey(o.cls,o.name);
+   push(k,o.cls,o.name,onlineRowToRec(o),o.char,true,o.gearPower||0,o.gear||"");
+ }
  for(const key in profiles){ const rec=profiles[key]; if(rec.master)continue;
-   push(key,rec.cls,rec.name,localRec(rec.meta),rec.sel?rec.sel.char:0,false); }
+   const mg=mergePlayerData(localRec(rec.meta),snapEquippedOf(rec.meta),onlineMap[key]);
+   push(key,rec.cls,rec.name,mg.r,rec.sel?rec.sel.char:0,!!onlineMap[key],mg.gearPower,mg.gear); }
  const S={
   stage:(a,b)=>b.r.bestStage-a.r.bestStage
     ||(b.r.bestStageClear?1:0)-(a.r.bestStageClear?1:0)
@@ -4372,18 +4540,93 @@ function leaderboardRows(cat){
   gold:(a,b)=>b.r.bestRunGold-a.r.bestRunGold
     ||b.r.bestStage-a.r.bestStage||b.r.bestRunKills-a.r.bestRunKills,
   endless:(a,b)=>b.r.endlessBest-a.r.endlessBest
-    ||b.r.endlessKills-a.r.endlessKills||b.r.bestStage-a.r.bestStage};
+    ||b.r.endlessKills-a.r.endlessKills||b.r.bestStage-a.r.bestStage,
+  quiz:(a,b)=>(b.r.quizBest||0)-(a.r.quizBest||0)
+    ||(b.r.quizClears||0)-(a.r.quizClears||0)
+    ||(b.r.quizCorrect||0)-(a.r.quizCorrect||0)
+    ||b.r.bestStage-a.r.bestStage};
  rows.sort(S[cat]||S.stage);
  return rows;
 }
+function classWarRows(allRows){
+ const map={}, myCls=currentProfile?currentProfile.cls.trim():"";
+ for(const row of allRows){
+  const c=row.cls.trim(); if(!c)continue;
+  let g=map[c];
+  if(!g)g=map[c]={cls:c,me:c===myCls,members:0,score:0,clears:0,bestStage:-1,bestClear:false,bestEndless:0,bestKills:0,quizCorrect:0,ace:row,aceScore:-1};
+  g.members++;
+  const sc=studentContribScore(row.r);
+  g.score+=sc;
+  if(row.r.bestStage>=11&&row.r.bestStageClear)g.clears++;
+  if(row.r.bestStage>g.bestStage||(row.r.bestStage===g.bestStage&&row.r.bestStageClear)){ g.bestStage=row.r.bestStage; g.bestClear=row.r.bestStageClear; }
+  if(row.r.endlessBest>g.bestEndless)g.bestEndless=row.r.endlessBest;
+  if(row.r.bestRunKills>g.bestKills)g.bestKills=row.r.bestRunKills;
+  g.quizCorrect+=(row.r.quizCorrect||0);
+  if(sc>g.aceScore){ g.aceScore=sc; g.ace=row; }
+ }
+ return Object.values(map).sort((a,b)=>b.score-a.score||b.members-a.members);
+}
+function buildMiniChips(row){
+ const wpns=parseWpns(row.r.bestWpns).slice(0,5);
+ const gears=parseGearCode(row.gear).sort((a,b)=>b.rarity-a.rarity||b.plus-a.plus).slice(0,3);
+ if(!wpns.length&&!gears.length)return '<div class="lbchips"><span class="lbhint">클릭해서 프로필 보기</span></div>';
+ const wHtml=wpns.map(w=>'<span class="lbchip'+(w.evo?" evo":"")+'" title="'+esc(w.name+(w.evo?" (진화)":" Lv."+w.lv))+'">'+iconImg(w.evo?w.id+"_evo":w.id,"")+"</span>").join("");
+ const gHtml=gears.map(g=>'<span class="lbchip g-'+g.rarity+'" title="'+esc(g.name+(g.plus?" +"+g.plus:""))+'">'+(g.iconUrl?'<img src="'+g.iconUrl+'" alt="">':"")+(g.plus?"<i>+"+g.plus+"</i>":"")+"</span>").join("");
+ return '<div class="lbchips">'+wHtml+(wHtml&&gHtml?'<span class="lbchip-sep"></span>':"")+gHtml+"</div>";
+}
+function tickerHtml(){
+ if(lbOnline.recent&&lbOnline.recent.length){
+  const it=lbOnline.recent[lbOnline.tickIdx%lbOnline.recent.length], ch=CHARS[it.char]||CHARS[0];
+  const where=it.mode==="무한"?"무한 "+esc(it.result):esc(it.stage+" "+it.diff+" "+it.result);
+  return '<div class="lbticker" id="lbticker" title="클릭하면 다음 최근 기록을 볼 수 있어요"><span class="tk-tag">⚡ 실시간 활약</span><b>'+esc(it.cls+" "+it.name)+'</b>('+ch.name+') · '+where+" · "+Number(it.kills||0).toLocaleString()+"킬</div>";
+ }
+ return '<div class="lbticker"><span class="tk-tag">💡 팁</span>친구 줄을 누르면 <b>사용 무기 조합</b>과 <b>장착 장비</b>를 자세히 볼 수 있어요!</div>';
+}
+function openLbDetail(key,rank,catLabel){
+ const row=leaderboardRows(lbCat==="classwar"?"stage":lbCat).find(x=>x.key===key);
+ if(!row)return;
+ AudioSys.init(); AudioSys.play("click");
+ const r=row.r, ch=CHARS[row.char]||CHARS[0], wpns=parseWpns(r.bestWpns), gears=parseGearCode(row.gear), gearBySlot={};
+ gears.forEach(g=>gearBySlot[g.slot]=g);
+ const wHtml=wpns.length?wpns.map(w=>'<div class="lbm-w'+(w.evo?" evo":"")+'">'+iconImg(w.evo?w.id+"_evo":w.id,"")
+   +"<div><b>"+esc(w.name)+"</b><small>"+(w.evo?"★ 진화 완료":"Lv."+w.lv)+"</small></div></div>").join("")
+   :'<div class="lbempty" style="margin:4px 0">아직 기록된 무기 빌드가 없어요. 한 판 플레이하면 자동으로 기록돼요!</div>';
+ const gHtml=["weapon","armor","boots","amulet","ring"].map(sl=>{
+  const g=gearBySlot[sl];
+  if(!g)return '<div class="lbm-g"><div class="gic">'+iconImg(SLOTS[sl].icon,"")+"</div><b>비어 있음</b><small>"+SLOTS[sl].name+"</small></div>";
+  return '<div class="lbm-g r-'+g.rarity+'"><div class="gic">'+(g.iconUrl?'<img src="'+g.iconUrl+'" alt="">':iconImg(SLOTS[sl].icon,""))+(g.plus?"<i>+"+g.plus+"</i>":"")+'</div><b class="rarity-'+RARITIES[g.rarity].id+'">'+esc(g.name)+"</b><small>"+RARITIES[g.rarity].name+" · "+SLOTS[sl].name+"</small>"+(g.spLine?'<div class="gsp">★ '+esc(g.spLine)+"</div>":"")+"</div>";
+ }).join("");
+ const ov=$("lbmodal");
+ ov.innerHTML='<div class="panel">'
+  +'<div class="lbm-top"><div class="lbm-hero"><img src="'+pxImg.hero(ch.id)+'" alt="'+ch.name+'"></div>'
+  +'<div class="lbm-who"><h3>'+esc(row.name)+(row.me?'<span class="mebadge">나</span>':"")+(row.gearPower?'<span class="lbpwr">⚔ 장비 전투력 '+row.gearPower.toLocaleString()+"</span>":"")+"</h3>"
+  +"<p>"+esc(row.cls)+" · "+ch.name+" ("+ch.role+")"+(rank?" · "+esc(catLabel)+" <b>"+rank+"위</b>":"")+" · 기여 점수 <b>"+studentContribScore(r).toLocaleString()+"점</b></p></div>"
+  +'<button class="btn sub" id="lbmclose" style="padding:9px 16px;font-size:15px">닫기</button></div>'
+  +'<div class="lbm-sec"><span>🔥 대표 무기 빌드</span><small style="color:var(--dim)">최고 기록 달성 조합</small></div>'
+  +'<div class="lbm-wpns">'+wHtml+"</div>"
+  +'<div class="lbm-sec"><span>🛡️ 장착 장비 (5부위)</span><small style="color:var(--dim)">'+(row.gearPower?"총 전투력 "+row.gearPower.toLocaleString():"장착 정보 없음")+"</small></div>"
+  +'<div class="lbm-gears">'+gHtml+"</div>"
+  +'<div class="lbm-recs">'
+  +'<div><b>'+(r.bestStage>=0?stageLabel(r.bestStage)+(r.bestStageClear?" 클리어":" 도달"):"-")+"</b><span>최고 스테이지"+(r.bestStage>=0?" · "+DIFFS[r.bestStageDiff||0].name:"")+"</span></div>"
+  +'<div><b>'+r.bestRunKills.toLocaleString()+"</b><span>판당 최대 킬</span></div>"
+  +'<div><b>'+r.bestRunGold.toLocaleString()+"</b><span>한 판 최다 골드</span></div>"
+  +'<div><b>'+fmtTime(r.endlessBest)+"</b><span>무한 최고 생존</span></div>"
+  +'<div><b>'+(r.quizBest?r.quizBest+" / 20문제":"-")+"</b><span>과학 퀴즈 최고"+(r.quizClears?" · 완주 "+r.quizClears+"회":"")+"</span></div>"
+  +'<div><b>'+(r.runs||0).toLocaleString()+"회</b><span>총 플레이 횟수</span></div>"
+  +"</div></div>";
+ ov.classList.add("on");
+ $("lbmclose").onclick=()=>ov.classList.remove("on");
+ ov.onclick=e=>{ if(e.target===ov)ov.classList.remove("on"); };
+}
 function renderLeaderboard(){
  const cats=[["stage","최고 스테이지"],["kills","판당 최대 킬"],
-   ["gold","한 판 최다 골드"],["endless","무한 생존"]];
- let rows=leaderboardRows(lbCat);
+   ["gold","한 판 최다 골드"],["endless","무한 생존"],["quiz","과학 퀴즈왕"],["classwar","🏆 반 대항전"]];
+ const allRows=leaderboardRows(lbCat==="classwar"?"stage":lbCat);
+ let rows=allRows;
  const myCls=currentProfile?currentProfile.cls.trim():"";
- const classes=[...new Set(rows.map(r=>r.cls.trim()))].sort((a,b)=>a.localeCompare(b,"ko"));
+ const classes=[...new Set(allRows.map(r=>r.cls.trim()))].sort((a,b)=>a.localeCompare(b,"ko"));
  if(lbScope!=="all"&&!classes.includes(lbScope))lbScope="all";
- if(lbScope!=="all")rows=rows.filter(r=>r.cls.trim()===lbScope);
+ if(lbCat!=="classwar"&&lbScope!=="all")rows=rows.filter(r=>r.cls.trim()===lbScope);
  const stat=(hot,val,label)=>'<div'+(hot?' class="hot"':"")+"><b>"+val+"</b><span>"+label+"</span></div>";
  const where=st=>st>=0?stageLabel(st):"무한 모드";
  const ago=lbOnline.at?Math.max(0,Math.round((Date.now()-lbOnline.at)/60000)):0;
@@ -4393,40 +4636,68 @@ function renderLeaderboard(){
       +(pendingUploads.length?" · 올릴 기록 "+pendingUploads.length+"개 대기":"")+"</span>"
    :lbOnline.state==="error"?'<span class="lbstatus err">인터넷 연결을 확인해 주세요 (이 기기 기록만 표시)</span>'
    :'<span class="lbstatus">준비 중…</span>';
+ const catObj=cats.find(c=>c[0]===lbCat)||cats[0];
+ let listHtml="";
+ if(lbCat==="classwar"){
+   const cRows=classWarRows(allRows), topScore=cRows[0]?Math.max(1,cRows[0].score):1;
+   listHtml=cRows.length?cRows.map((c,i)=>{
+     const aceCh=CHARS[c.ace.char]||CHARS[0], pct=Math.max(6,Math.round(c.score/topScore*100));
+     return '<div class="lbclass'+(i<3?" top"+(i+1):"")+(c.me?" me":"")+'" data-lbcls="'+esc(c.cls)+'">'
+      +'<div class="lbrank">'+(i+1)+"</div>"
+      +'<div><h4 style="margin:0;font-size:18px">'+esc(c.cls)+(c.me?'<span class="mebadge">우리 반</span>':"")+' <small style="color:var(--dim);font-weight:600">· '+c.members+"명 참여</small></h4>"
+      +'<div class="lbbar"><i style="width:'+pct+'%"></i></div>'
+      +'<div class="lbace"><img src="'+pxImg.hero(aceCh.id)+'" alt="">에이스: <b>'+esc(c.ace.name)+"</b> ("+(c.ace.r.bestStage>=0?stageLabel(c.ace.r.bestStage):"활약 중")+")</div></div>"
+      +'<div class="lbstats">'
+      +stat(true,c.score.toLocaleString()+"점","반 종합 점수")
+      +stat(false,c.bestStage>=0?stageLabel(c.bestStage)+(c.bestClear?" 클리어":" 도달"):"-","반 최고 스테이지"+(c.clears?" · 최종클 "+c.clears+"명":""))
+      +stat(false,fmtTime(c.bestEndless),"반 무한 최고 생존")
+      +stat(false,c.quizCorrect.toLocaleString()+"문제","과학 퀴즈 정답 합계")
+      +"</div></div>";
+   }).join(""):'<p class="lbempty">아직 반 대항전에 참여한 반이 없어요. 한 판 플레이하면 우리 반이 등록돼요!</p>';
+ }else{
+   listHtml=rows.length?rows.map((row,i)=>{ const r=row.r,ch=CHARS[row.char];
+     const statsHtml=lbCat==="quiz"
+      ?stat(true,r.quizBest?r.quizBest+" / 20":"-","한 번에 맞힌 최고 문제")
+       +stat(false,(r.quizClears||0)+"회","20문제 던전 완주")
+       +stat(false,(r.quizCorrect||0).toLocaleString()+"개","누적 과학 정답")
+       +stat(false,r.bestStage>=0?stageLabel(r.bestStage)+(r.bestStageClear?" 클리어":" 도달"):"-","최고 스테이지")
+      :stat(lbCat==="stage",
+         r.bestStage>=0?stageLabel(r.bestStage)+(r.bestStageClear?" 클리어":" 도달"):"-",
+         r.bestStage>=0?"최고 스테이지 · "+DIFFS[r.bestStageDiff||0].name:"최고 스테이지")
+       +stat(lbCat==="kills",r.bestRunKills.toLocaleString(),
+         "판당 최대 킬"+(r.bestRunKills>0?" · "+where(r.bestRunKillsStage):""))
+       +stat(lbCat==="gold",r.bestRunGold.toLocaleString(),
+         "한 판 최다 골드"+(r.bestRunGold>0?" · "+where(r.bestRunGoldStage):""))
+       +stat(lbCat==="endless",fmtTime(r.endlessBest),"무한 최고 생존"+(r.quizBest?" · 퀴즈 "+r.quizBest+"/20":""));
+     return '<div class="lbrow'+(i<3?" top"+(i+1):"")+(row.me?" me":"")+'" data-lbkey="'+esc(row.key)+'" data-lbrank="'+(i+1)+'">'
+      +'<div class="lbrank">'+(i+1)+"</div>"
+      +'<div class="lbwho"><img class="lbhero" src="'+pxImg.hero(ch.id)+'" alt="'+ch.name+'">'
+      +'<div style="min-width:0;flex:1"><h4>'+esc(row.name)+(row.me?'<span class="mebadge">나</span>':"")+(row.gearPower?'<span class="lbpwr">⚔ '+row.gearPower+"</span>":"")+"</h4>"
+      +"<small>"+esc(row.cls)+" · "+ch.name+"</small>"+buildMiniChips(row)+"</div></div>"
+      +'<div class="lbstats">'+statsHtml+"</div></div>"; }).join("")
+    :'<p class="lbempty">아직 순위에 오른 친구가 없어요. 한 판 플레이하면 기록이 올라가요!</p>';
+ }
  $("tab-leaderboard").innerHTML=
   '<div class="lbtools"><div class="lbcats">'+cats.map(c=>'<button data-lbcat="'+c[0]+'"'
     +(lbCat===c[0]?' class="sel"':"")+">"+c[1]+"</button>").join("")+"</div>"
-  +'<div class="lbright"><select id="lbscope" aria-label="반 고르기">'
-    +'<option value="all">전체 반 ('+leaderboardRows(lbCat).length+"명)</option>"
-    +classes.map(c=>'<option value="'+esc(c)+'"'+(lbScope===c?" selected":"")+">"+esc(c)+(c===myCls?" (우리 반)":"")+"</option>").join("")
-    +"</select>"
+  +'<div class="lbright">'
+    +(lbCat==="classwar"?"":'<select id="lbscope" aria-label="반 고르기">'
+      +'<option value="all">전체 반 ('+allRows.length+"명)</option>"
+      +classes.map(c=>'<option value="'+esc(c)+'"'+(lbScope===c?" selected":"")+">"+esc(c)+(c===myCls?" (우리 반)":"")+"</option>").join("")
+      +"</select>")
     +(LB_URL?'<button class="lbrefresh" id="lbrefresh"'+(lbOnline.busy?" disabled":"")+'>새로고침</button>':"")
     +"</div></div>"
-  +'<div class="lbsub">'+status+"</div>"
-  +'<div class="lblist">'
-  +(rows.length?rows.map((row,i)=>{ const r=row.r,ch=CHARS[row.char];
-    return '<div class="lbrow'+(i<3?" top"+(i+1):"")+(row.me?" me":"")+'">'
-     +'<div class="lbrank">'+(i+1)+"</div>"
-     +'<div class="lbwho"><img src="'+pxImg.hero(ch.id)+'" alt="'+ch.name+'">'
-     +"<div><h4>"+esc(row.name)+(row.me?'<span class="mebadge">나</span>':"")+"</h4>"
-     +"<small>"+esc(row.cls)+" · "+ch.name+"</small></div></div>"
-     +'<div class="lbstats">'
-     +stat(lbCat==="stage",
-       r.bestStage>=0?stageLabel(r.bestStage)+(r.bestStageClear?" 클리어":" 도달"):"-",
-       r.bestStage>=0?"최고 스테이지 · "+DIFFS[r.bestStageDiff||0].name:"최고 스테이지")
-     +stat(lbCat==="kills",r.bestRunKills.toLocaleString(),
-       "판당 최대 킬"+(r.bestRunKills>0?" · "+where(r.bestRunKillsStage):""))
-     +stat(lbCat==="gold",r.bestRunGold.toLocaleString(),
-       "한 판 최다 골드"+(r.bestRunGold>0?" · "+where(r.bestRunGoldStage):""))
-     +stat(lbCat==="endless",fmtTime(r.endlessBest),"무한 최고 생존")
-     +"</div></div>"; }).join("")
-   :'<p class="lbempty">아직 순위에 오른 친구가 없어요. 한 판 플레이하면 기록이 올라가요!</p>')
-  +"</div>";
+  +'<div class="lbsub">'+status+tickerHtml()+"</div>"
+  +'<div class="lblist">'+listHtml+"</div>";
  document.querySelectorAll("[data-lbcat]").forEach(el=>el.onclick=()=>{
    lbCat=el.dataset.lbcat;AudioSys.init();AudioSys.play("click");renderLeaderboard();});
- $("lbscope").onchange=e=>{ lbScope=e.target.value; renderLeaderboard(); };
- const rf=$("lbrefresh"); if(rf)rf.onclick=()=>{ AudioSys.play("click"); fetchLeaderboard(true); };
+ const sc=$("lbscope"); if(sc)sc.onchange=e=>{ lbScope=e.target.value; renderLeaderboard(); };
+ const rf=$("lbrefresh"); if(rf)rf.onclick=()=>{ AudioSys.play("click"); if(currentProfile&&!isMaster()&&snapEquippedOf(meta).gear!==lastGearSig)uploadRecord(null); fetchLeaderboard(true); };
+ const tk=$("lbticker"); if(tk&&lbOnline.recent.length>1)tk.onclick=()=>{ lbOnline.tickIdx++; renderLeaderboard(); };
+ document.querySelectorAll("[data-lbkey]").forEach(el=>el.onclick=()=>openLbDetail(el.dataset.lbkey,+el.dataset.lbrank,catObj[1]));
+ document.querySelectorAll("[data-lbcls]").forEach(el=>el.onclick=()=>{ lbScope=el.dataset.lbcls; lbCat="stage"; AudioSys.init(); AudioSys.play("click"); renderLeaderboard(); });
 }
+setInterval(()=>{ if(screen==="menu"&&tabOpen("leaderboard")&&lbOnline.recent.length>1){ lbOnline.tickIdx++; const tk=$("lbticker"); if(tk){ const tmp=document.createElement("div"); tmp.innerHTML=tickerHtml(); tk.innerHTML=tmp.firstChild.innerHTML; } } },5000);
 function renderRecords(){
  const r=meta.records;
  $("tab-record").innerHTML='<div class="tutcard">'+iconImg("chest","")+"<p><b>튜토리얼</b>"+(meta.tutGift?"부엉 박사와 함께 게임 방법을 다시 배워 볼까요? (선물은 받았어요)":"부엉 박사와 함께 배우고 선물도 받으세요! 희귀 +5 장비 세트 · 루비 100개 · 골드 1,000")+'</p><button class="btn" id="tutbtn">'+(meta.tutGift?"다시 하기":"시작하기")+'</button></div>'
@@ -4449,7 +4720,9 @@ function renderRecords(){
 }
 document.querySelectorAll("#tabs button,#subnav button").forEach(el=>el.onclick=()=>{
  document.querySelectorAll("#tabs button,#subnav button").forEach(b=>b.classList.toggle("sel",b===el));
- if(el.dataset.tab==="leaderboard")fetchLeaderboard(false);
+ if(el.dataset.tab==="leaderboard"){
+   if(currentProfile&&!isMaster()&&snapEquippedOf(meta).gear!==lastGearSig)uploadRecord(null);
+   renderLeaderboard(); fetchLeaderboard(false); }
  if(el.dataset.tab==="news"){ renderNews(); fetchNews(false); }
  if(el.dataset.tab==="admin")renderAdmin();
  AudioSys.init();AudioSys.play("tab");
@@ -4744,21 +5017,27 @@ function finishRecords(cleared){
  r.bestLevel=Math.max(r.bestLevel,G.level);
  r.bestTime=Math.max(r.bestTime,Math.floor(G.time));
  r.bossKills+=G.bossKills;
+ const runWpns=snapWeaponsFromGame(G);
+ let newBestBuild=!r.bestWpns;
  if(G.mode==="story"){
    const di=Math.max(0,DIFFS.indexOf(G.diff));
-   if(G.stage>r.bestStage){ r.bestStage=G.stage;r.bestStageDiff=di;r.bestStageClear=!!cleared; }
-   else if(G.stage===r.bestStage){ r.bestStageDiff=Math.max(r.bestStageDiff||0,di);
+   if(G.stage>r.bestStage){ r.bestStage=G.stage;r.bestStageDiff=di;r.bestStageClear=!!cleared;newBestBuild=true; }
+   else if(G.stage===r.bestStage){
+     if(di>(r.bestStageDiff||0)||(cleared&&!r.bestStageClear))newBestBuild=true;
+     r.bestStageDiff=Math.max(r.bestStageDiff||0,di);
      if(cleared)r.bestStageClear=true; } }
  if(G.kills>r.bestRunKills){ r.bestRunKills=G.kills;
-   r.bestRunKillsStage=G.mode==="story"?G.stage:-1; }
+   r.bestRunKillsStage=G.mode==="story"?G.stage:-1; newBestBuild=true; }
  if(G.gold>r.bestRunGold){ r.bestRunGold=G.gold;
    r.bestRunGoldStage=G.mode==="story"?G.stage:-1; }
  if(G.mode==="endless"){
+   if(Math.floor(G.time)>r.endlessBest)newBestBuild=true;
    r.endlessBest=Math.max(r.endlessBest,Math.floor(G.time));
    r.endlessKills+=G.kills; }
+ if(runWpns&&(newBestBuild||wpnsScore(runWpns)>=wpnsScore(r.bestWpns)))r.bestWpns=runWpns;
  checkMissions();
  uploadRecord({mode:G.mode,diff:Math.max(0,DIFFS.indexOf(G.diff)),stage:G.stage,cleared:!!cleared,
-   kills:G.kills,gold:G.gold,time:Math.floor(G.time),level:G.level,combo:G.maxCombo,bossKills:G.bossKills});
+   kills:G.kills,gold:G.gold,time:Math.floor(G.time),level:G.level,combo:G.maxCombo,bossKills:G.bossKills,wpns:runWpns});
 }
 function showResult(cleared){
  clearToasts(true);
@@ -4940,7 +5219,7 @@ function endQuiz(){
  if(through)meta.records.quizClears++;
  setMood(through?"win":"ask",through?"던전 정복!":"","ok"); quizTop(); AudioSys.play(through?"clear":"over");
  logReward("quiz","과학 퀴즈 던전 · "+Q.log.length+"문제 중 "+Q.right+"개 정답","",{gold:Q.gold,ruby:Q.ruby,read:true});
- checkMissions(); saveStore(); $("qzquit").hidden=true; $("qztime").style.width="0%"; const left=quizLeft();
+ checkMissions(); saveStore(); uploadRecord(null); $("qzquit").hidden=true; $("qztime").style.width="0%"; const left=quizLeft();
  $("qzbody").innerHTML='<div class="qz-end"><h2>'+(through?(Q.miss.length?"퀴즈 던전 통과!":"완벽해요! 전부 맞혔어요!"):Q.lives<=0?"아쉽지만 탈락!":"여기까지!")+"</h2><p>"+Q.log.length+"문제 중 <b>"+Q.right+"개</b>를 맞혔어요. 모은 보상은 그대로 가져가요.</p>"
   +'<div class="qz-prize"><span>'+iconImg("goldpouch")+" 골드 "+Q.gold+"</span><span>"+rubyIcon()+" 루비 "+Q.ruby+"</span></div>"
   +(Q.miss.length?'<ul class="qz-miss">'+Q.miss.map(q=>"<li>"+esc(q.q)+"<br><b>"+esc(q.a[0])+"</b> · "+esc(q.e)+"</li>").join("")+"</ul>":"")

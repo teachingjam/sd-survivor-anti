@@ -1,30 +1,59 @@
 /**
- * SD 서바이버 온라인 서버 (구글 시트 + Apps Script)
+ * SD 서바이버 (anti 버전) 온라인 서버 (구글 시트 + Apps Script)
  *
- * 시트 탭을 자동으로 만들어요.
- *   - 기록 : 학생이 한 판을 끝낼 때마다 한 줄씩 쌓이는 전체 기록 (선생님 확인용)
- *   - 순위 : 학생 한 명당 한 줄, 최고 기록만 남겨 두는 표 (게임 리더보드가 읽는 곳)
- *   - 쿠폰 / 쿠폰 사용 : 운영 탭에서 만든 쿠폰과, 누가 언제 썼는지
- *   - 공지 / 수업 메시지 / 수업 메시지 보상 : 운영 탭에서 쓴 공지, 수업 시간에만 보이는 메시지, 선물 수령 기록
+ * 시트 탭을 자동으로 만들고 관리해요.
+ *   - 기록 : 학생이 한 판을 끝낼 때마다 한 줄씩 쌓이는 전체 기록 (사용 무기 빌드 포함 · 선생님 확인용)
+ *   - 순위 : 학생 한 명당 한 줄, 최고 기록 + 대표 무기 빌드 + 장착 장비 + 과학 퀴즈 기록 (게임 리더보드가 읽는 곳)
+ *   - 반별 통계 : 반별 참여 학생 수 · 최고/합산 기록 · 퀴즈 정답 합계 · 우리 반 에이스 자동 집계표 (선생님 한눈에 보기용)
+ *   - 쿠폰 / 쿠폰 사용 : 운영 탭에서 만든 쿠폰과 사용 내역
+ *   - 공지 / 수업 메시지 / 수업 메시지 보상 : 운영 탭 공지, 수업 시간 한정 메시지, 선물 수령 기록
  *
  * 운영 기능(쿠폰 만들기·공지·메시지)을 쓰려면 비밀번호를 한 번 정해 두세요.
  *   Apps Script 편집기 → 왼쪽 톱니바퀴(프로젝트 설정) → 맨 아래 "스크립트 속성"
  *   → 속성 추가: 이름 ADMIN_PASSWORD, 값 = 운영자 비밀번호 → 저장.
- *   (비밀번호는 이 코드에 적지 않아요. 깃허브에 코드가 공개돼도 안전해요.)
- *
- * 설정 방법은 README의 "온라인 리더보드" 부분을 보세요.
- * 기록을 지우고 싶으면 시트에서 해당 줄을 지우면 돼요. (순위 탭 줄을 지우면 리더보드에서 빠져요)
  */
 
 var RUN_SHEET = '기록';
 var BOARD_SHEET = '순위';
-var RUN_HEAD = ['시각', '반', '이름', '영웅', '모드', '난이도', '스테이지', '결과', '처치', '골드', '생존 시간', '레벨', '최대 콤보', '보스 처치'];
-var BOARD_HEAD = ['반', '이름', '영웅', '최고 스테이지(장)', '최고 스테이지 클리어', '최고 스테이지 난이도',
+var CLASS_SHEET = '반별 통계';
+
+var RUN_HEAD = [
+  '시각', '반', '이름', '영웅', '모드', '난이도', '스테이지', '결과',
+  '처치', '골드', '생존 시간', '레벨', '최대 콤보', '보스 처치', '사용 무기(요약)', '무기 코드'
+];
+var BOARD_HEAD = [
+  '반', '이름', '영웅', '최고 스테이지(장)', '최고 스테이지 클리어', '최고 스테이지 난이도',
   '판당 최대 킬', '최대 킬 스테이지(장)', '한 판 최다 골드', '최다 골드 스테이지(장)',
-  '무한 최고 생존(초)', '무한 누적 처치', '플레이 횟수', '마지막 플레이'];
+  '무한 최고 생존(초)', '무한 누적 처치', '플레이 횟수', '마지막 플레이',
+  '퀴즈 최고(문제)', '퀴즈 완주(회)', '퀴즈 누적 정답', '장비 전투력', '대표 무기 코드', '장착 장비 코드'
+];
+var CLASS_HEAD = [
+  '순위', '반', '참여 학생 수', '반 종합 점수', '스토리 클리어 수',
+  '최고 도달 스테이지', '판당 최고 킬', '무한 최고 생존', '과학 퀴즈 정답 합계', '우리 반 에이스', '갱신 시각'
+];
+
 var HEROES = ['한결', '볼트', '루미'];
 var DIFFS = ['쉬움', '보통', '어려움', '매우 어려움'];
-var CACHE_KEY = 'board-v1';
+var WEAPON_NAMES = {
+  heat: ['열 파동', '태양 폭발★'],
+  acid: ['산성 플라스크', '용해의 비★'],
+  orbit: ['자기장 코어', '블랙홀 자기장★'],
+  prism: ['빛 프리즘', '무지개 레이저★'],
+  arc: ['전기 아크', '번개 폭풍★'],
+  frost: ['얼음 결정', '절대영도 파동★'],
+  gravity: ['중력 구체', '블랙홀★'],
+  sonic: ['음파 링', '초음파 폭발★'],
+  missile: ['추진 로켓', '궤도 폭격★'],
+  blade: ['바람 칼날', '태풍 칼날★'],
+  whip: ['덩굴 채찍', '세계수 채찍★'],
+  needle: ['나침반 바늘', '자기 폭풍 바늘★'],
+  aura: ['정전기 장막', '번개 장막★'],
+  bounce: ['탄성 공', '초탄성 공★'],
+  axe: ['화산탄', '대분화★'],
+  satellite: ['인공위성', '위성 함대★'],
+  meteor: ['별똥별', '유성우★']
+};
+var CACHE_KEY = 'board-anti-v2';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -32,8 +61,16 @@ function doGet(e) {
   var cache = CacheService.getScriptCache();
   var hit = cache.get(CACHE_KEY);
   if (hit) return json_(hit);
-  var out = JSON.stringify({ ok: true, updated: new Date().toISOString(), rows: readBoard_() });
-  try { cache.put(CACHE_KEY, out, 20); } catch (err) { /* too big for cache: skip */ }
+  var rows = readBoard_();
+  var recent = readRecentRuns_();
+  var out = JSON.stringify({
+    ok: true,
+    v: 2,
+    updated: new Date().toISOString(),
+    rows: rows,
+    recent: recent
+  });
+  try { cache.put(CACHE_KEY, out, 15); } catch (err) { /* too big for cache: skip */ }
   return json_(out);
 }
 
@@ -48,12 +85,13 @@ function doPost(e) {
   try {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (data.run) appendRun_(ss, cls, name, data);
-    upsertBoard_(ss, cls, name, data);
+    var allRows = upsertBoard_(ss, cls, name, data);
+    updateClassSheet_(ss, allRows);
     CacheService.getScriptCache().remove(CACHE_KEY);
   } finally {
     lock.releaseLock();
   }
-  return json_(JSON.stringify({ ok: true }));
+  return json_(JSON.stringify({ ok: true, v: 2 }));
 }
 
 /* ---------- helpers ---------- */
@@ -64,16 +102,72 @@ function str_(v) { return String(v == null ? '' : v).replace(/[\r\n\t]/g, ' ').t
 function num_(v, lo, hi) { v = Math.floor(Number(v)); if (!isFinite(v)) v = lo; return Math.max(lo, Math.min(hi, v)); }
 function fmtTime_(s) { s = Math.max(0, Math.floor(s)); var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
 
+/* 무기 코드 검증 및 정리 (예: "heat*,arc:5,orbit:3") */
+function cleanWpns_(raw) {
+  if (!raw) return '';
+  var parts = String(raw).split(','), out = [];
+  for (var i = 0; i < parts.length && out.length < 8; i++) {
+    var m = /^([a-z]{2,12})(\*|:\d{1,2})?$/.exec(parts[i].trim());
+    if (m && WEAPON_NAMES[m[1]]) out.push(m[1] + (m[2] || ':1'));
+  }
+  return out.join(',');
+}
+
+function wpnsToKorean_(code) {
+  if (!code) return '';
+  var parts = code.split(','), labels = [];
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i];
+    var star = p.indexOf('*') > 0;
+    var seg = p.replace('*', '').split(':');
+    var info = WEAPON_NAMES[seg[0]];
+    if (!info) continue;
+    labels.push(star ? info[1] : (info[0] + ' Lv.' + (seg[1] || '1')));
+  }
+  return labels.join(', ');
+}
+
+/* 장착 장비 코드 검증 (예: "sp:phoenix~4~7~phoenix|weapon:1~2~5~") */
+function cleanGear_(raw) {
+  if (!raw) return '';
+  var parts = String(raw).split('|'), out = [];
+  for (var i = 0; i < parts.length && out.length < 5; i++) {
+    var seg = parts[i].trim().split('~');
+    if (seg.length < 3) continue;
+    var art = seg[0].replace(/[^a-z0-9:_-]/gi, '').slice(0, 20);
+    if (!art) continue;
+    var rar = num_(seg[1], 0, 4);
+    var plus = num_(seg[2], 0, 9);
+    var sp = String(seg[3] || '').replace(/[^a-z]/gi, '').slice(0, 14);
+    out.push(art + '~' + rar + '~' + plus + '~' + sp);
+  }
+  return out.join('|');
+}
+
+function wpnsScore_(code) {
+  if (!code) return 0;
+  var parts = code.split(','), s = 0;
+  for (var i = 0; i < parts.length; i++) {
+    if (parts[i].indexOf('*') > 0) s += 20;
+    else { var lv = Number(parts[i].split(':')[1]) || 1; s += lv; }
+  }
+  return s;
+}
+
 function sheet_(ss, name, head) {
   var sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    // 반·이름 칸은 글자로 고정 ("5-1" 같은 반 이름이 날짜로 바뀌지 않게)
-    var textCols = { '기록': 'B:C', '순위': 'A:B', '쿠폰': 'A:A', '쿠폰 사용': 'B:D', '공지': 'C:D', '수업 메시지': 'C:D', '수업 메시지 보상': 'C:D' };
+    var textCols = {
+      '기록': 'B:C', '순위': 'A:B', '반별 통계': 'B:B',
+      '쿠폰': 'A:A', '쿠폰 사용': 'B:D', '공지': 'C:D', '수업 메시지': 'C:D', '수업 메시지 보상': 'C:D'
+    };
     sh.getRange(textCols[name] || 'A:B').setNumberFormat('@');
     sh.appendRow(head);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#dbeafe');
+  } else if (sh.getLastColumn() < head.length) {
+    sh.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#dbeafe');
   }
   return sh;
 }
@@ -83,59 +177,133 @@ function appendRun_(ss, cls, name, data) {
   var mode = r.mode === 'endless' ? '무한' : '스토리';
   var stage = r.mode === 'endless' ? '-' : (num_(r.stage, 0, 11) + 1) + '장';
   var result = r.mode === 'endless' ? fmtTime_(num_(r.time, 0, 36000)) + ' 생존' : (r.cleared ? '클리어' : '실패');
+  var wpns = cleanWpns_(r.wpns || (data.best && data.best.bestWpns) || '');
   sheet_(ss, RUN_SHEET, RUN_HEAD).appendRow([
     new Date(), cls, name, HEROES[num_(data.char, 0, 2)], mode, DIFFS[num_(r.diff, 0, 3)], stage, result,
     num_(r.kills, 0, 1e6), num_(r.gold, 0, 1e7), fmtTime_(num_(r.time, 0, 36000)),
-    num_(r.level, 1, 999), num_(r.combo, 0, 1e5), num_(r.bossKills, 0, 999)
+    num_(r.level, 1, 999), num_(r.combo, 0, 1e5), num_(r.bossKills, 0, 999),
+    wpnsToKorean_(wpns), wpns
   ]);
 }
 
-/* one row per student; every field only ever goes up, so an old tablet can't lower a record */
+/* 학생 한 명당 한 줄; 최고 기록은 절대 내려가지 않으며 장비는 최신 장착 상태를 반영 */
 function upsertBoard_(ss, cls, name, data) {
   var sh = sheet_(ss, BOARD_SHEET, BOARD_HEAD);
   var b = data.best || {};
+  var incomingWpns = cleanWpns_(b.bestWpns || (data.run && data.run.wpns) || '');
+  var incomingGear = cleanGear_(b.gear || '');
   var incoming = {
+    cls: cls,
+    name: name,
     char: num_(data.char, 0, 2),
     stage: b.bestStage == null || b.bestStage < 0 ? 0 : num_(b.bestStage, 0, 11) + 1,
-    clear: !!b.bestStageClear, diff: num_(b.bestStageDiff, 0, 3),
-    kills: num_(b.bestRunKills, 0, 1e6), killsStage: b.bestRunKillsStage >= 0 ? num_(b.bestRunKillsStage, 0, 11) + 1 : 0,
-    gold: num_(b.bestRunGold, 0, 1e7), goldStage: b.bestRunGoldStage >= 0 ? num_(b.bestRunGoldStage, 0, 11) + 1 : 0,
-    endless: num_(b.endlessBest, 0, 36000), endlessKills: num_(b.endlessKills, 0, 1e7), runs: num_(b.runs, 0, 1e6)
+    clear: !!b.bestStageClear,
+    diff: num_(b.bestStageDiff, 0, 3),
+    kills: num_(b.bestRunKills, 0, 1e6),
+    killsStage: b.bestRunKillsStage >= 0 ? num_(b.bestRunKillsStage, 0, 11) + 1 : 0,
+    gold: num_(b.bestRunGold, 0, 1e7),
+    goldStage: b.bestRunGoldStage >= 0 ? num_(b.bestRunGoldStage, 0, 11) + 1 : 0,
+    endless: num_(b.endlessBest, 0, 36000),
+    endlessKills: num_(b.endlessKills, 0, 1e7),
+    runs: num_(b.runs, 0, 1e6),
+    quizBest: num_(b.quizBest, 0, 20),
+    quizClears: num_(b.quizClears, 0, 1e5),
+    quizCorrect: num_(b.quizCorrect, 0, 1e6),
+    gearPower: num_(b.gearPower, 0, 1e5),
+    wpns: incomingWpns,
+    gear: incomingGear
   };
+
   var values = sh.getDataRange().getValues();
   var rowIdx = -1;
+  var allRows = [];
   for (var i = 1; i < values.length; i++) {
-    if (String(values[i][0]).trim() === cls && String(values[i][1]).trim() === name) { rowIdx = i; break; }
+    var rCls = String(values[i][0]).trim(), rName = String(values[i][1]).trim();
+    if (!rCls || !rName) continue;
+    var parsed = rowToObj_(values[i]);
+    if (rCls === cls && rName === name && rowIdx < 0) {
+      rowIdx = i;
+      allRows.push(null); // placeholder for merged row
+    } else {
+      allRows.push(parsed);
+    }
   }
+
   var cur = rowIdx > 0 ? rowToObj_(values[rowIdx]) : null;
   var m = incoming;
   if (cur) {
     var stageKey = function (o) { return o.stage * 100 + (o.clear ? 10 : 0) + o.diff; };
     var better = stageKey(incoming) >= stageKey(cur) ? incoming : cur;
+    var pickWpns = cur.wpns || '';
+    if (incoming.wpns) {
+      if (!pickWpns || stageKey(incoming) >= stageKey(cur) || wpnsScore_(incoming.wpns) >= wpnsScore_(pickWpns)) {
+        pickWpns = incoming.wpns;
+      }
+    }
+    var hasIncomingGear = incoming.gear !== '' || incoming.gearPower > 0;
     m = {
+      cls: cls,
+      name: name,
       char: incoming.char,
-      stage: better.stage, clear: better.clear, diff: better.diff,
-      kills: Math.max(cur.kills, incoming.kills), killsStage: incoming.kills > cur.kills ? incoming.killsStage : cur.killsStage,
-      gold: Math.max(cur.gold, incoming.gold), goldStage: incoming.gold > cur.gold ? incoming.goldStage : cur.goldStage,
-      endless: Math.max(cur.endless, incoming.endless), endlessKills: Math.max(cur.endlessKills, incoming.endlessKills),
-      runs: Math.max(cur.runs, incoming.runs)
+      stage: better.stage,
+      clear: better.clear,
+      diff: better.diff,
+      kills: Math.max(cur.kills, incoming.kills),
+      killsStage: incoming.kills > cur.kills ? incoming.killsStage : cur.killsStage,
+      gold: Math.max(cur.gold, incoming.gold),
+      goldStage: incoming.gold > cur.gold ? incoming.goldStage : cur.goldStage,
+      endless: Math.max(cur.endless, incoming.endless),
+      endlessKills: Math.max(cur.endlessKills, incoming.endlessKills),
+      runs: Math.max(cur.runs, incoming.runs),
+      quizBest: Math.max(cur.quizBest || 0, incoming.quizBest),
+      quizClears: Math.max(cur.quizClears || 0, incoming.quizClears),
+      quizCorrect: Math.max(cur.quizCorrect || 0, incoming.quizCorrect),
+      gearPower: hasIncomingGear ? Math.max(incoming.gearPower, incoming.gear ? incoming.gearPower : cur.gearPower) : (cur.gearPower || 0),
+      wpns: pickWpns,
+      gear: incoming.gear || cur.gear || ''
     };
   }
-  var row = [cls, name, HEROES[m.char], m.stage, m.clear ? 'O' : '', DIFFS[m.diff],
-    m.kills, m.killsStage || '', m.gold, m.goldStage || '', m.endless, m.endlessKills, m.runs, new Date()];
-  if (rowIdx > 0) sh.getRange(rowIdx + 1, 1, 1, row.length).setValues([row]);
-  else sh.appendRow(row);
+
+  var now = new Date();
+  var row = [
+    cls, name, HEROES[m.char], m.stage, m.clear ? 'O' : '', DIFFS[m.diff],
+    m.kills, m.killsStage || '', m.gold, m.goldStage || '',
+    m.endless, m.endlessKills, m.runs, now,
+    m.quizBest || 0, m.quizClears || 0, m.quizCorrect || 0,
+    m.gearPower || 0, m.wpns || '', m.gear || ''
+  ];
+  if (rowIdx > 0) {
+    sh.getRange(rowIdx + 1, 1, 1, row.length).setValues([row]);
+    for (var idx = 0; idx < allRows.length; idx++) if (!allRows[idx]) allRows[idx] = m;
+  } else {
+    sh.appendRow(row);
+    allRows.push(m);
+  }
+  return allRows;
 }
 
 function rowToObj_(v) {
   return {
-    cls: String(v[0]).trim(), name: String(v[1]).trim(),
+    cls: String(v[0]).trim(),
+    name: String(v[1]).trim(),
     char: Math.max(0, HEROES.indexOf(String(v[2]))),
-    stage: Number(v[3]) || 0, clear: String(v[4]).trim() !== '', diff: Math.max(0, DIFFS.indexOf(String(v[5]))),
-    kills: Number(v[6]) || 0, killsStage: Number(v[7]) || 0,
-    gold: Number(v[8]) || 0, goldStage: Number(v[9]) || 0,
-    endless: Number(v[10]) || 0, endlessKills: Number(v[11]) || 0, runs: Number(v[12]) || 0,
-    last: v[13] instanceof Date ? v[13].toISOString() : String(v[13] || '')
+    stage: Number(v[3]) || 0,
+    clear: String(v[4]).trim() !== '',
+    diff: Math.max(0, DIFFS.indexOf(String(v[5]))),
+    kills: Number(v[6]) || 0,
+    killsStage: Number(v[7]) || 0,
+    gold: Number(v[8]) || 0,
+    goldStage: Number(v[9]) || 0,
+    endless: Number(v[10]) || 0,
+    endlessKills: Number(v[11]) || 0,
+    runs: Number(v[12]) || 0,
+    last: v[13] instanceof Date ? v[13].toISOString() : String(v[13] || ''),
+    quizBest: Number(v[14]) || 0,
+    quizClears: Number(v[15]) || 0,
+    quizCorrect: Number(v[16]) || 0,
+    gearPower: Number(v[17]) || 0,
+    wpns: cleanWpns_(v[18]),
+    gear: cleanGear_(v[19])
   };
 }
 
@@ -150,6 +318,94 @@ function readBoard_() {
   return rows;
 }
 
+/* 최근 판 활약 10건 (전광판 피드용) */
+function readRecentRuns_() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(RUN_SHEET);
+  if (!sh || sh.getLastRow() <= 1) return [];
+  var lastRow = sh.getLastRow();
+  var count = Math.min(12, lastRow - 1);
+  var startRow = lastRow - count + 1;
+  var cols = Math.min(16, sh.getLastColumn());
+  var values = sh.getRange(startRow, 1, count, cols).getValues();
+  var out = [];
+  for (var i = values.length - 1; i >= 0 && out.length < 10; i--) {
+    var v = values[i];
+    var cls = String(v[1] || '').trim(), name = String(v[2] || '').trim();
+    if (!cls || !name) continue;
+    out.push({
+      at: v[0] instanceof Date ? v[0].toISOString() : String(v[0] || ''),
+      cls: cls,
+      name: name,
+      char: Math.max(0, HEROES.indexOf(String(v[3]))),
+      mode: String(v[4] || '스토리'),
+      diff: String(v[5] || '보통'),
+      stage: String(v[6] || '-'),
+      result: String(v[7] || ''),
+      kills: Number(v[8]) || 0,
+      gold: Number(v[9]) || 0,
+      time: String(v[10] || '00:00'),
+      level: Number(v[11]) || 1,
+      wpns: cleanWpns_(v[15] || '')
+    });
+  }
+  return out;
+}
+
+/* 반별 통계 탭 자동 갱신 (인게임 반 대항전과 동일한 점수 공식) */
+function studentContribScore_(o) {
+  var stagePts = o.stage * 120 + (o.clear ? 80 : 0) + o.diff * 25;
+  var endlessPts = Math.min(900, Math.floor((o.endless || 0) * 0.8));
+  var killPts = Math.min(600, Math.floor((o.kills || 0) * 0.15));
+  var quizPts = (o.quizBest || 0) * 25 + (o.quizClears || 0) * 60 + Math.min(400, (o.quizCorrect || 0) * 4);
+  return 50 + stagePts + endlessPts + killPts + quizPts;
+}
+
+function updateClassSheet_(ss, rows) {
+  var sh = sheet_(ss, CLASS_SHEET, CLASS_HEAD);
+  var map = {};
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (!r || !r.cls) continue;
+    var g = map[r.cls];
+    if (!g) {
+      g = map[r.cls] = {
+        cls: r.cls, members: 0, score: 0, clears: 0,
+        bestStage: 0, bestClear: false, bestKills: 0, bestEndless: 0,
+        quizCorrect: 0, aceName: r.name, aceScore: -1
+      };
+    }
+    g.members++;
+    var sc = studentContribScore_(r);
+    g.score += sc;
+    if (r.clear && r.stage >= 12) g.clears++;
+    if (r.stage > g.bestStage || (r.stage === g.bestStage && r.clear)) {
+      g.bestStage = r.stage; g.bestClear = r.clear;
+    }
+    if (r.kills > g.bestKills) g.bestKills = r.kills;
+    if (r.endless > g.bestEndless) g.bestEndless = r.endless;
+    g.quizCorrect += (r.quizCorrect || 0);
+    if (sc > g.aceScore) { g.aceScore = sc; g.aceName = r.name + ' (' + HEROES[r.char] + ')'; }
+  }
+  var list = [];
+  for (var k in map) list.push(map[k]);
+  list.sort(function (a, b) { return b.score - a.score || b.members - a.members; });
+
+  var prevRows = sh.getLastRow() - 1;
+  if (prevRows > 0) sh.getRange(2, 1, prevRows, CLASS_HEAD.length).clearContent();
+  if (!list.length) return;
+  var now = new Date();
+  var out = [];
+  for (var j = 0; j < list.length; j++) {
+    var c = list[j];
+    var stLabel = c.bestStage > 0 ? (c.bestStage >= 12 ? '최종장' : c.bestStage + '장') + (c.bestClear ? ' 클리어' : ' 도달') : '-';
+    out.push([
+      j + 1, c.cls, c.members, c.score, c.clears,
+      stLabel, c.bestKills, fmtTime_(c.bestEndless), c.quizCorrect, c.aceName, now
+    ]);
+  }
+  sh.getRange(2, 1, out.length, CLASS_HEAD.length).setValues(out);
+}
+
 /* =====================================================================
  * 쿠폰 · 공지 · 수업 메시지 · 운영
  * ===================================================================== */
@@ -161,8 +417,6 @@ var MSG_HEAD = ['번호', '보낸 시각', '제목', '내용', '루비', '골드
 var CLAIM_HEAD = ['시각', '메시지 번호', '반', '이름', '루비', '골드'];
 var MAX_RUBY = 10000, MAX_GOLD = 1000000;
 
-/* 기본 쿠폰: 코드 원문 대신 지문(SHA-256)만 적어 둬서, 이 코드를 읽어도 쿠폰을 알 수 없어요.
-   코드 원문은 선생님만 가진 쿠폰 목록 파일에 있어요. 한 계정은 같은 쿠폰을 한 번만 쓸 수 있어요. */
 var BUILTIN_COUPONS = {
   '169024228a65de9ed8bfd4fc076588f9e5e9eba7085252836cc163f82dc28dd3': 20,
   'e7e87294241df286ec709123b93f2c987bd8a08b924154bb2a55582aa075c203': 20,
@@ -190,18 +444,15 @@ function action_(d) {
 }
 
 function text_(v, max) { return String(v == null ? '' : v).replace(/\r/g, '').trim().slice(0, max || 200); }
-/* 쿠폰 코드: 영문은 대문자로, 띄어쓰기·하이픈 등은 무시 (한글 코드도 가능) */
 function normCode_(v) { return String(v == null ? '' : v).toUpperCase().replace(/[^A-Z0-9가-힣]/g, '').slice(0, 24); }
 function hashCode_(code) {
   var raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'sd-survivor-coupon:' + code, Utilities.Charset.UTF_8);
   return raw.map(function (b) { var v = (b + 256) % 256; return (v < 16 ? '0' : '') + v.toString(16); }).join('');
 }
-/* 쿠폰·메시지용 0~max 정수. (예전에 이름이 num_ 이라 기록용 num_(v, lo, hi)를 덮어써서 처치·골드가 0으로 저장되던 문제가 있었어요) */
 function cap_(v, max) { return Math.max(0, Math.min(max, Math.floor(Number(v) || 0))); }
 function who_(d) { var w = d.who || {}; return { cls: str_(w.cls), name: str_(w.name) }; }
 function rows_(name, head) {
   var sh = sheet_(SpreadsheetApp.getActiveSpreadsheet(), name, head);
-  if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]); // 예전 시트에 새 칸 머리글 추가
   return { sh: sh, v: sh.getDataRange().getValues() };
 }
 function on_(v) { return String(v).trim().toUpperCase() !== 'X'; }
@@ -214,7 +465,6 @@ function msgOf_(r, k) {
 }
 function live_(m, now) { return m.on && m.start <= now && now < m.end; }
 
-/* 학생 화면: 공지 + 지금 보이는 수업 메시지 */
 function feed_(cls, name) {
   var now = Date.now();
   var n = rows_(NOTICE_SHEET, NOTICE_HEAD).v, notices = [];
@@ -237,7 +487,6 @@ function feed_(cls, name) {
   return { ok: true, feed: true, now: new Date(now).toISOString(), notices: notices, messages: messages };
 }
 
-/* 쿠폰 사용: 계정(반+이름)마다 같은 쿠폰은 한 번만 */
 function redeem_(d) {
   var u = who_(d), code = normCode_(d.code);
   if (!u.cls || !u.name) return { ok: false, error: 'login' };
@@ -267,7 +516,6 @@ function redeem_(d) {
 }
 function endOfDay_(dt) { var e = new Date(dt); e.setHours(23, 59, 59, 999); return e; }
 
-/* 수업 메시지에 붙은 선물 받기: 보이는 시간 안에서만, 계정마다 한 번 */
 function claim_(d) {
   var u = who_(d), id = String(Math.floor(Number(d.id) || 0));
   if (!u.cls || !u.name) return { ok: false, error: 'login' };
@@ -286,7 +534,6 @@ function claim_(d) {
   } finally { lock.releaseLock(); }
 }
 
-/* 운영 탭: 비밀번호는 스크립트 속성 ADMIN_PASSWORD 와 비교해요 */
 function admin_(d) {
   var want = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
   if (!want) return { ok: false, error: 'nopass' };
@@ -358,26 +605,11 @@ function adminList_() {
 }
 
 /**
- * 한 번만 실행하는 복구 함수 (2026-12-19 ~ 12-21 사이 잘못 저장된 기록 정리)
- * Apps Script 편집기 위쪽에서 함수 목록을 fixBrokenRecords 로 고르고 ▶ 실행을 누르세요.
- *  1) '순위' 탭의 학생 줄을 지워요. 학생이 다음에 게임을 켜면 기기에 남아 있는 진짜 최고 기록으로 다시 채워져요.
- *  2) '기록' 탭에서 2026-12-19 이후 처치 0 · 생존 0:00 · 레벨 1 로 잘못 남은 줄을 지워요.
+ * 시트 탭 초기 생성 함수 (편집기에서 ▶ 실행을 한 번 누르면 기본 탭과 머리글을 미리 만들어 줘요)
  */
-function fixBrokenRecords() {
+function initSheets() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var board = ss.getSheetByName(BOARD_SHEET);
-  var cleared = 0, removed = 0;
-  if (board && board.getLastRow() > 1) { cleared = board.getLastRow() - 1; board.deleteRows(2, cleared); }
-  var runs = ss.getSheetByName(RUN_SHEET);
-  if (runs && runs.getLastRow() > 1) {
-    var v = runs.getDataRange().getValues(), since = new Date(2026, 11, 19).getTime();
-    for (var i = v.length - 1; i >= 1; i--) {
-      var t = v[i][0] instanceof Date ? v[i][0].getTime() : 0;
-      if (t >= since && Number(v[i][8]) === 0 && Number(v[i][9]) === 0 && String(v[i][10]).replace(/^0/, '') === '0:00' && Number(v[i][11]) <= 1) {
-        runs.deleteRow(i + 1); removed++;
-      }
-    }
-  }
-  CacheService.getScriptCache().remove(CACHE_KEY);
-  Logger.log('순위 줄 ' + cleared + '개 비움, 잘못된 기록 줄 ' + removed + '개 삭제');
+  sheet_(ss, BOARD_SHEET, BOARD_HEAD);
+  sheet_(ss, CLASS_SHEET, CLASS_HEAD);
+  sheet_(ss, RUN_SHEET, RUN_HEAD);
 }
